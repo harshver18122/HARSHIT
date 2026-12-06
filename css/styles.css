@@ -501,6 +501,7 @@ html.universe-stage-active #universe-stage > section.stage-exit-fade {
   #gallery,
   #contact,
   #media-lightbox,
+  #resume-pdf-modal,
   #collab-modal,
   .no-print {
     display: none !important;

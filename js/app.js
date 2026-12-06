@@ -332,12 +332,32 @@
     };
   }
 
-  // 6. Resume Print-to-PDF Button
+  // 6. Resume Print-to-PDF & Embedded PDF Viewer Modal
   function initResumePrint() {
     const printBtn = document.getElementById('print-resume-btn');
     if (printBtn) {
       printBtn.addEventListener('click', () => window.print());
     }
+  }
+
+  function initResumePdfModal() {
+    const modal = document.getElementById('resume-pdf-modal');
+    const openBtn = document.getElementById('view-resume-pdf-btn');
+    const closeBtn = document.getElementById('close-resume-pdf-modal');
+    if (!modal) return { close: () => {}, isOpen: () => false };
+
+    const setOpen = (show) => modal.classList.toggle('hidden', !show);
+
+    if (openBtn) openBtn.addEventListener('click', () => setOpen(true));
+    if (closeBtn) closeBtn.addEventListener('click', () => setOpen(false));
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) setOpen(false);
+    });
+
+    return {
+      close: () => setOpen(false),
+      isOpen: () => !modal.classList.contains('hidden'),
+    };
   }
 
   // 7. Laptop/Desktop Capability Detection (Input + Viewport, Never Mobile/Tablet)
@@ -383,7 +403,7 @@
   }
 
   // 9. Laptop-Only Directional Universe Stage & Trackpad Swipe Controller
-  function initUniverseStage(lightboxApi, collabApi) {
+  function initUniverseStage(lightboxApi, collabApi, resumeModalApi) {
     const html = document.documentElement;
     const stage = document.getElementById('universe-stage');
     if (!stage) return () => false;
@@ -544,7 +564,12 @@
       (e) => {
         if (!stageEnabled) return;
         if (e.ctrlKey) return;
-        if ((lightboxApi && lightboxApi.isOpen()) || (collabApi && collabApi.isOpen())) return;
+        if (
+          (lightboxApi && lightboxApi.isOpen()) ||
+          (collabApi && collabApi.isOpen()) ||
+          (resumeModalApi && resumeModalApi.isOpen())
+        )
+          return;
 
         // Ignore line/page scroll units typical of notched mouse wheels
         if (e.deltaMode !== 0) return;
@@ -632,13 +657,19 @@
       if (e.key === 'Escape') {
         if (lightboxApi && lightboxApi.isOpen()) lightboxApi.close();
         if (collabApi && collabApi.isOpen()) collabApi.close();
+        if (resumeModalApi && resumeModalApi.isOpen()) resumeModalApi.close();
         return;
       }
 
       if (!stageEnabled) return;
       const tag = (e.target && e.target.tagName) || '';
       if (['INPUT', 'TEXTAREA', 'SELECT'].includes(tag)) return;
-      if ((lightboxApi && lightboxApi.isOpen()) || (collabApi && collabApi.isOpen())) return;
+      if (
+        (lightboxApi && lightboxApi.isOpen()) ||
+        (collabApi && collabApi.isOpen()) ||
+        (resumeModalApi && resumeModalApi.isOpen())
+      )
+        return;
 
       const keyToDir = {
         ArrowLeft: 'left',
@@ -672,8 +703,9 @@
     initMobileDrawer();
     const lightboxApi = initLightbox();
     const collabApi = initCollabModal();
+    const resumeModalApi = initResumePdfModal();
     initResumePrint();
-    const isStageActiveFn = initUniverseStage(lightboxApi, collabApi);
+    const isStageActiveFn = initUniverseStage(lightboxApi, collabApi, resumeModalApi);
     initScrollSpy(isStageActiveFn);
   });
 })();
