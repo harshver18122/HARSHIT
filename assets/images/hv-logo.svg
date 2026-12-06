@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none" role="img" aria-label="Harshit Verma HV Shield Logo">
+  <defs>
+    <linearGradient id="hvGold" x1="22" y1="8" x2="54" y2="54" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F5D77F" />
+      <stop offset="48%" stop-color="#CFA452" />
+      <stop offset="100%" stop-color="#9A722B" />
+    </linearGradient>
+    <linearGradient id="hvCrossbar" x1="21" y1="28" x2="41" y2="22" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0D234A" />
+      <stop offset="35%" stop-color="#6F6748" />
+      <stop offset="100%" stop-color="#DFB967" />
+    </linearGradient>
+    <linearGradient id="hvRightWall" x1="50" y1="20" x2="32" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#E2BD6B" />
+      <stop offset="55%" stop-color="#8B754B" />
+      <stop offset="100%" stop-color="#0D234A" />
+    </linearGradient>
+  </defs>
+
+  <!-- Left Shield Rim + Bottom Apex -->
+  <path d="M27.5 10.5L11.5 16.5V31.5C11.5 43.2 20.8 52.3 32 58C43.2 52.3 52.5 43.2 52.5 31.5V21.5L48.5 27.5V31.5C48.5 40.9 41.1 48.5 32 53.5C22.9 48.5 15.5 40.9 15.5 31.5V19.3L27.5 14.8V10.5Z" fill="url(#hvRightWall)" />
+  <path d="M27.5 10.5L11.5 16.5V31.5C11.5 43.2 20.8 52.3 32 58L32 53.5C22.9 48.5 15.5 40.9 15.5 31.5V19.3L27.5 14.8V10.5Z" fill="#0D234A" />
+
+  <!-- Top Center Gold Chevron -->
+  <path d="M29.8 9.6L32 8.7L44.5 13.4L42 16.9L32 13.1L29.8 14V9.6Z" fill="url(#hvGold)" />
+
+  <!-- Left H Vertical Pillar -->
+  <path d="M18.5 20.8L23.5 18.9V41.5L18.5 36.2V20.8Z" fill="#0D234A" />
+
+  <!-- H Crossbar & Right Stem -->
+  <path d="M22.2 26.2H34.2C35.8 26.2 36.6 25.4 36.6 23.8V17.2L41.6 19.1V25.2C41.6 29.2 39.2 31.2 35.1 31.2H22.2V26.2Z" fill="url(#hvCrossbar)" />
+
+  <!-- Interlocking Sweeping V -->
+  <path d="M23.6 33.4H28.8L32.4 42.1L49.4 9.5H55.2L34.7 48.8C33.6 50.8 31.2 50.8 30.1 48.8L23.6 33.4Z" fill="url(#hvGold)" />
+</svg>
