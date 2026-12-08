@@ -295,6 +295,19 @@ html.dark .hv-logo-navy-stop {
   stop-color: #7fb3ff;
 }
 
+.diet-pill.is-selected {
+  background: #2563eb;
+  color: #ffffff;
+  border-color: #2563eb;
+}
+
+html.dark .diet-pill.is-selected {
+  background: #06b6d4;
+  color: #050912;
+  border-color: #06b6d4;
+  font-weight: 600;
+}
+
 /* Scrollbar polish */
 ::-webkit-scrollbar {
   width: 8px;
@@ -499,9 +512,11 @@ html.universe-stage-active #universe-stage > section.stage-exit-fade {
   #projects,
   #certifications,
   #gallery,
+  #plans,
   #contact,
   #media-lightbox,
   #resume-pdf-modal,
+  #plan-checkout-modal,
   #collab-modal,
   .no-print {
     display: none !important;

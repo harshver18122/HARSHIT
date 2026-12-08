@@ -258,14 +258,15 @@ globalThis.tailwind.config = {
         </a>
 
         <!-- Desktop Navigation Links -->
-        <div class="hidden lg:flex items-center gap-gutter-lg">
-          <a href="#about" class="nav-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">About Me</a>
-          <a href="#achievements" class="nav-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">Experience</a>
-          <a href="#projects" class="nav-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">Projects</a>
-          <a href="#certifications" class="nav-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">Certifications</a>
-          <a href="#gallery" class="nav-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">Gallery</a>
-          <a href="#resume" class="nav-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">Resume</a>
-          <a href="#contact" class="nav-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">Contact</a>
+        <div class="hidden lg:flex items-center gap-gutter-md xl:gap-gutter-lg">
+          <a href="#about" class="nav-link whitespace-nowrap font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">About Me</a>
+          <a href="#achievements" class="nav-link whitespace-nowrap font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">Experience</a>
+          <a href="#projects" class="nav-link whitespace-nowrap font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">Projects</a>
+          <a href="#certifications" class="nav-link whitespace-nowrap font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">Certifications</a>
+          <a href="#gallery" class="nav-link whitespace-nowrap font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">Gallery</a>
+          <a href="#resume" class="nav-link whitespace-nowrap font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">Resume</a>
+          <a href="#plans" class="nav-link whitespace-nowrap font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">My Plans</a>
+          <a href="#contact" class="nav-link whitespace-nowrap font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">Contact</a>
         </div>
 
         <!-- Theme Toggle & Mobile Menu Controls -->
@@ -289,6 +290,7 @@ globalThis.tailwind.config = {
         <a href="#certifications" class="mobile-drawer-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-gutter-xs px-gutter-sm rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">Certifications</a>
         <a href="#gallery" class="mobile-drawer-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-gutter-xs px-gutter-sm rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">Gallery</a>
         <a href="#resume" class="mobile-drawer-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-gutter-xs px-gutter-sm rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">Resume</a>
+        <a href="#plans" class="mobile-drawer-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-gutter-xs px-gutter-sm rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">My Plans</a>
         <a href="#contact" class="mobile-drawer-link font-label text-label-lg text-light-primary dark:text-cyan-accent py-gutter-xs px-gutter-sm rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">Contact</a>
       </div>
     </header>
@@ -751,11 +753,151 @@ globalThis.tailwind.config = {
         </div>
       </section>
 
-      <!-- 07 / CONTACT & COLLABORATION -->
+      <!-- 07 / MY PLANS -->
+      <section id="plans" class="max-w-[1200px] w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-md md:py-gutter-xl flex flex-col gap-gutter-lg md:gap-gutter-xl">
+        <div class="flex flex-wrap items-end justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">07 / MY PLANS</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">My Plans</h2>
+          </div>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Instant UPI / Razorpay checkout · Pick your diet first</p>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
+          <!-- Plan 1 · ₹50 -->
+          <article class="plan-card p-gutter-lg md:p-gutter-xl rounded-xl bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/30 shadow-xl flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container/10 dark:bg-electric-blue/20 text-light-primary dark:text-dark-primary font-mono text-mono-sm">Plan 1 · ₹50</span>
+                <span class="font-display text-headline-md text-light-primary dark:text-cyan-accent">₹50</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">The ₹50 Daily Protein Fix</h3>
+                <p class="font-label text-label-md text-light-secondary dark:text-cyan-accent">For students, hostelers, and anyone living at home on a tight budget</p>
+              </div>
+
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface-variant">
+                Hit your daily protein from mess food, ghar ka khana, or a kettle for under ₹50 a day. No whey, no separate cooking, no drama.
+              </p>
+
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/60 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">20 pages</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/60 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">12 sources</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/60 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">₹45 / day food cost</span>
+              </div>
+
+              <ul class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+                <li class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">The Plate &amp; Thali Builder</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Same mess or family food—what to reduce, what to double, and what to add.</span>
+                </li>
+                <li class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">₹50 Kirana &amp; Kettle Stacks</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Soya, sattu, roasted chana, curd, and egg hacks that give 50g+ extra protein daily.</span>
+                </li>
+                <li class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">7-Day Starter Menu + 3-Day Workout</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Zero-confusion first week, built for both gym and bedroom floors.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Your diet <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">(Pick your diet first)</span></span>
+                <div class="flex items-center gap-gutter-xs" role="group" aria-label="Select diet for Plan 1">
+                  <button type="button" data-plan="plan50" data-diet="Veg" class="diet-pill px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-electric-blue/40 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-cyan-accent transition-colors">Veg</button>
+                  <button type="button" data-plan="plan50" data-diet="Egg" class="diet-pill px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-electric-blue/40 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-cyan-accent transition-colors">Egg</button>
+                  <button type="button" data-plan="plan50" data-diet="Non-veg" class="diet-pill px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-electric-blue/40 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-cyan-accent transition-colors">Non-veg</button>
+                </div>
+              </div>
+
+              <p id="plan50-diet-hint" class="hidden font-body text-body-sm text-light-error dark:text-dark-error">Please pick your diet (Veg, Egg, or Non-veg) before paying.</p>
+
+              <button type="button" data-buy-plan="plan50" class="buy-plan-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-primary/40 dark:border-cyan-accent/50 font-label text-label-lg hover:bg-light-primary-container hover:text-light-on-primary dark:hover:bg-electric-blue dark:hover:text-white transition-colors">
+                <span>Get ₹50 Plan via Razorpay / UPI</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">
+                Costs less than one plate of momos—and saves ₹100+ a day vs. buying whey.
+              </p>
+            </div>
+          </article>
+
+          <!-- Plan 2 · ₹70 -->
+          <article class="plan-card p-gutter-lg md:p-gutter-xl rounded-xl bg-light-surface-container-lowest/95 dark:bg-dark-surface-container/85 backdrop-blur-md border-2 border-light-primary/60 dark:border-cyan-accent/60 shadow-2xl flex flex-col justify-between gap-gutter-md">
+            <div class="flex flex-col gap-gutter-md">
+              <div class="flex items-center justify-between gap-gutter-sm">
+                <div class="flex items-center gap-gutter-xs">
+                  <span class="px-gutter-md py-gutter-xs rounded-full bg-light-primary-container text-light-on-primary dark:bg-electric-blue dark:text-white font-mono text-mono-sm">Plan 2 · ₹70</span>
+                  <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-secondary/15 dark:bg-cyan-accent/20 text-light-secondary dark:text-cyan-accent font-mono text-mono-sm">FULL BLUEPRINT</span>
+                </div>
+                <span class="font-display text-headline-md text-light-primary dark:text-cyan-accent">₹70</span>
+              </div>
+
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">The ₹70 Full Transformation</h3>
+                <p class="font-label text-label-md text-light-secondary dark:text-cyan-accent">For skinny-fat lifters, busy 9-to-6 workers, and PCOS/PCOD beginners</p>
+              </div>
+
+              <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface-variant">
+                A complete 12-week body recomposition and strength blueprint using everyday ₹50–70 Indian meals—whether you have a gym or just 40 minutes at home.
+              </p>
+
+              <div class="flex flex-wrap gap-gutter-xs">
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/60 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">28 pages</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/60 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">16 sources</span>
+                <span class="px-gutter-sm py-gutter-xs rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/50 dark:border-dark-outline-variant/60 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface">12 weeks</span>
+              </div>
+
+              <ul class="flex flex-col gap-gutter-sm pt-gutter-xs border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+                <li class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Tape-Test Goal Selector</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Waist ÷ height tells you whether to cut, recomp, or lean bulk—no guessing.</span>
+                </li>
+                <li class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">₹50–70/Day Meal Matrix</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Simple Indian lunch/dinner swaps, office tiffin rules, and 5-minute high-protein snacks.</span>
+                </li>
+                <li class="flex flex-col gap-0.5">
+                  <span class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">4-Day Gym or 40-Min Home Split</span>
+                  <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Built for stubborn belly fat, desk stiffness, and steady, sustainable fat loss.</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="flex flex-col gap-gutter-sm pt-gutter-sm border-t border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+              <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
+                <span class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Your diet <span class="text-light-on-surface-variant dark:text-dark-on-surface-variant">(Pick your diet first)</span></span>
+                <div class="flex items-center gap-gutter-xs" role="group" aria-label="Select diet for Plan 2">
+                  <button type="button" data-plan="plan70" data-diet="Veg" class="diet-pill px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-electric-blue/40 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-cyan-accent transition-colors">Veg</button>
+                  <button type="button" data-plan="plan70" data-diet="Egg" class="diet-pill px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-electric-blue/40 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-cyan-accent transition-colors">Egg</button>
+                  <button type="button" data-plan="plan70" data-diet="Non-veg" class="diet-pill px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-electric-blue/40 font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface hover:border-light-primary dark:hover:border-cyan-accent transition-colors">Non-veg</button>
+                </div>
+              </div>
+
+              <p id="plan70-diet-hint" class="hidden font-body text-body-sm text-light-error dark:text-dark-error">Please pick your diet (Veg, Egg, or Non-veg) before paying.</p>
+
+              <button type="button" data-buy-plan="plan70" class="buy-plan-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container font-label text-label-lg shadow-md hover:opacity-90 transition-opacity">
+                <span>Get ₹70 Plan via Razorpay / UPI</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+              </button>
+
+              <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">
+                Cheaper than a single café coffee—built to last all 12 weeks.
+              </p>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <!-- 08 / CONTACT & COLLABORATION -->
       <section id="contact" class="max-w-[1200px] w-full mx-auto px-gutter-md md:px-gutter-xl pb-section flex flex-col gap-gutter-lg md:gap-gutter-xl">
         <div class="p-gutter-lg md:p-gutter-xl rounded-xl bg-light-surface-container-lowest/95 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/30 shadow-xl grid grid-cols-1 lg:grid-cols-12 gap-gutter-lg md:gap-gutter-xl items-start">
           <div class="lg:col-span-5 flex flex-col gap-gutter-md">
-            <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">07 / COLLABORATE</span>
+            <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">08 / COLLABORATE</span>
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">LET'S CREATE SOMETHING TOGETHER.</h2>
             <p class="font-body text-body-md text-light-on-surface dark:text-dark-on-surface-variant">
               Open to Data Analytics, Data Science, ML/AI internships, database projects, and creative collaborations.
@@ -918,6 +1060,54 @@ globalThis.tailwind.config = {
       </div>
     </div>
 
+    <!-- Plan Checkout Modal (Razorpay / UPI) -->
+    <div id="plan-checkout-modal" class="hidden fixed inset-0 z-50 bg-dark-surface-container-lowest/90 backdrop-blur-md flex items-center justify-center p-gutter-md md:p-gutter-xl" role="dialog" aria-modal="true" aria-labelledby="plan-checkout-title">
+      <div class="max-w-lg w-full bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-xl border border-light-outline-variant dark:border-electric-blue/40 p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md shadow-2xl">
+        <header class="flex items-start justify-between gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">RAZORPAY &amp; UPI CHECKOUT</span>
+            <h3 id="plan-checkout-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Plan Checkout</h3>
+            <p id="plan-checkout-summary" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+          </div>
+          <button id="close-plan-checkout" type="button" aria-label="Close checkout" class="w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface flex items-center justify-center">
+            <span class="material-symbols-outlined" aria-hidden="true">close</span>
+          </button>
+        </header>
+
+        <form id="plan-checkout-form" class="flex flex-col gap-gutter-sm" novalidate>
+          <div class="flex flex-col gap-gutter-xs">
+            <label for="plan-buyer-name" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Full Name *</label>
+            <input id="plan-buyer-name" type="text" required placeholder="Your full name" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md">
+          </div>
+
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="plan-buyer-email" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Email (for PDF delivery) *</label>
+              <input id="plan-buyer-email" type="email" required placeholder="you@domain.com" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md">
+            </div>
+            <div class="flex flex-col gap-gutter-xs">
+              <label for="plan-buyer-phone" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">WhatsApp / Phone *</label>
+              <input id="plan-buyer-phone" type="tel" required placeholder="+91 98..." class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md">
+            </div>
+          </div>
+
+          <p id="plan-checkout-error" class="hidden font-body text-body-sm text-light-error dark:text-dark-error">Please enter your name, a valid email address, and your WhatsApp/phone number.</p>
+          <div id="plan-checkout-status" class="hidden p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-cyan-accent/35 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"></div>
+
+          <div class="flex flex-col sm:flex-row gap-gutter-sm pt-gutter-xs">
+            <button type="submit" id="plan-razorpay-btn" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary-container dark:bg-electric-blue text-light-on-primary font-label text-label-lg shadow-md hover:opacity-90 transition-opacity">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
+              <span id="plan-pay-label">Pay via Razorpay / UPI</span>
+            </button>
+            <button type="button" id="plan-upi-btn" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant dark:border-electric-blue/40 text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:border-light-primary dark:hover:border-cyan-accent transition-colors">
+              <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
+              <span>UPI App</span>
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
     <!-- Collaboration Form Modal -->
     <div id="collab-modal" class="hidden fixed inset-0 z-50 bg-dark-surface-container-lowest/85 backdrop-blur-md flex items-center justify-center p-gutter-md md:p-gutter-xl" role="dialog" aria-modal="true" aria-labelledby="collab-title">
       <div class="max-w-xl w-full bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-xl border border-light-outline-variant dark:border-electric-blue/40 p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-lg shadow-2xl">
@@ -986,6 +1176,7 @@ globalThis.tailwind.config = {
 
   </div>
 
+  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
   <script defer src="js/app.js"></script>
 </body>
 </html>
