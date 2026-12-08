@@ -113,20 +113,9 @@ globalThis.tailwind.config = {
 </head>
 <body class="bg-light-surface dark:bg-dark-surface text-light-on-surface dark:text-dark-on-surface font-body antialiased selection:bg-electric-blue selection:text-light-on-primary">
 
-  <!-- Live Dual-Atmosphere Wallpaper Stage -->
+  <!-- Live Orbital Horizon Interactive Canvas Wallpaper -->
   <div id="live-wallpaper-stage" aria-hidden="true" class="fixed inset-0 z-0 overflow-hidden pointer-events-none">
-    <!-- Night Mode: Live Earth / Space -->
-    <div class="absolute inset-0 bg-dark-surface-container-lowest">
-      <img src="assets/images/bg-night.jpg" alt="" class="w-full h-full object-cover object-[50%_55%] animate-space-drift opacity-90">
-      <div class="absolute inset-0 bg-gradient-to-b from-dark-surface-container-lowest/75 via-dark-surface/50 to-dark-surface-container-lowest/90"></div>
-      <div class="absolute inset-0 animate-star-pulse opacity-60 bg-[radial-gradient(circle_at_22%_18%,rgba(59,130,246,0.16),transparent_42%),radial-gradient(circle_at_78%_28%,rgba(6,182,212,0.14),transparent_40%)]"></div>
-    </div>
-
-    <!-- Bright Mode: Live Mountains (Circular Reveal + Camera Zoom) -->
-    <div class="bg-layer-bright absolute inset-0">
-      <img src="assets/images/bg-bright.jpg" alt="" class="w-full h-full object-cover object-[50%_48%] animate-mountain-drift">
-      <div class="absolute inset-0 bg-gradient-to-b from-light-surface/45 via-light-surface/25 to-light-surface/70"></div>
-    </div>
+    <canvas id="wallpaperCanvas" class="block w-full h-full"></canvas>
   </div>
 
   <!-- Phase 1: Deep Navy Preloader Screen -->
@@ -1185,6 +1174,7 @@ globalThis.tailwind.config = {
   </div>
 
   <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
+  <script defer src="js/wallpaper.js"></script>
   <script defer src="js/app.js"></script>
 </body>
 </html>

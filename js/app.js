@@ -145,6 +145,9 @@
       html.classList.toggle('dark', isDark);
       if (themeIcon) themeIcon.textContent = isDark ? 'light_mode' : 'dark_mode';
       if (themeText) themeText.textContent = isDark ? 'Bright Mode' : 'Night Mode';
+      if (window.HVWallpaper) {
+        window.HVWallpaper.setTheme(isDark ? 'night' : 'bright');
+      }
       try {
         localStorage.setItem('hv_theme', isDark ? 'dark' : 'light');
       } catch (_) {}
