@@ -7,10 +7,11 @@
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const TARGET_EMAIL = 'harshitv067@gmail.com';
 
-  // UPI Payment Configuration (add your UPI VPA to enable live QR & Tap to Pay)
+  // UPI Payment Configuration
   const UPI_CONFIG = {
-    upiId: '', // e.g. 'harshitv067@okaxis' or '9760058365@ybl'
+    upiId: 'harshitv067@okaxis',
     upiPayeeName: 'Harshit Verma',
+    qrImagePath: 'assets/images/upi-qr.jpg',
     whatsappNumber: '919760058365',
   };
 
@@ -438,7 +439,15 @@
         }
 
         const upiUrl = buildUpiUrl(activeOrder);
-        if (upiUrl && qrImgEl && qrPlaceholderEl) {
+        if (UPI_CONFIG.qrImagePath && qrImgEl && qrPlaceholderEl) {
+          qrImgEl.src = UPI_CONFIG.qrImagePath;
+          qrImgEl.classList.remove('hidden');
+          qrPlaceholderEl.classList.add('hidden');
+          if (upiIdBadgeEl && UPI_CONFIG.upiId) {
+            upiIdBadgeEl.textContent = `UPI ID: ${UPI_CONFIG.upiId}`;
+            upiIdBadgeEl.classList.remove('hidden');
+          }
+        } else if (upiUrl && qrImgEl && qrPlaceholderEl) {
           qrImgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(
             upiUrl
           )}`;
@@ -616,7 +625,15 @@
         }
 
         const upiUrl = buildUpiUrl(activeOrder);
-        if (upiUrl && qrImgEl && qrPlaceholderEl) {
+        if (UPI_CONFIG.qrImagePath && qrImgEl && qrPlaceholderEl) {
+          qrImgEl.src = UPI_CONFIG.qrImagePath;
+          qrImgEl.classList.remove('hidden');
+          qrPlaceholderEl.classList.add('hidden');
+          if (upiIdBadgeEl && UPI_CONFIG.upiId) {
+            upiIdBadgeEl.textContent = `UPI ID: ${UPI_CONFIG.upiId}`;
+            upiIdBadgeEl.classList.remove('hidden');
+          }
+        } else if (upiUrl && qrImgEl && qrPlaceholderEl) {
           qrImgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(
             upiUrl
           )}`;
