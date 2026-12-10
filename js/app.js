@@ -7,15 +7,11 @@
   const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
   const TARGET_EMAIL = 'harshitv067@gmail.com';
 
-  // Razorpay & UPI Payment Configuration (replace with your live keys / Payment Links / VPA)
-  const PAYMENT_CONFIG = {
-    razorpayKeyId: '', // e.g. 'rzp_live_xxxxxxxxxxxx'
-    razorpayPaymentLinks: {
-      plan50: '', // optional Razorpay Payment Link URL for ₹50 plan
-      plan70: '', // optional Razorpay Payment Link URL for ₹70 plan
-    },
-    upiId: '', // e.g. 'harshitv067@okaxis'
+  // UPI Payment Configuration (add your UPI VPA to enable live QR & Tap to Pay)
+  const UPI_CONFIG = {
+    upiId: '', // e.g. 'harshitv067@okaxis' or '9760058365@ybl'
     upiPayeeName: 'Harshit Verma',
+    whatsappNumber: '919760058365',
   };
 
   const PLANS_CATALOG = {
@@ -23,13 +19,11 @@
       id: 'plan50',
       title: 'The ₹50 Daily Protein Fix',
       amountInr: 50,
-      amountPaise: 5000,
     },
     plan70: {
       id: 'plan70',
       title: 'The ₹70 Full Transformation',
       amountInr: 70,
-      amountPaise: 7000,
     },
   };
 
@@ -364,28 +358,44 @@
     };
   }
 
-  // 6b. My Plans — Diet Selection & Razorpay / UPI Checkout
+  // 6b. My Plans — Diet Selection & Pop-Up UPI Scanner + Tap Flow
   function initPlansCheckout() {
     const selectedDiets = { plan50: null, plan70: null };
-    const modal = document.getElementById('plan-checkout-modal');
-    const closeBtn = document.getElementById('close-plan-checkout');
-    const summaryEl = document.getElementById('plan-checkout-summary');
-    const payLabelEl = document.getElementById('plan-pay-label');
-    const form = document.getElementById('plan-checkout-form');
-    const errorEl = document.getElementById('plan-checkout-error');
-    const statusEl = document.getElementById('plan-checkout-status');
-    const upiBtn = document.getElementById('plan-upi-btn');
+    const modal = document.getElementById('upi-scanner-modal');
+    const closeBtn = document.getElementById('close-upi-scanner');
+    const summaryEl = document.getElementById('upi-scanner-summary');
+    const qrImgEl = document.getElementById('upi-qr-img');
+    const qrPlaceholderEl = document.getElementById('upi-qr-placeholder');
+    const upiIdBadgeEl = document.getElementById('upi-id-badge');
+    const statusEl = document.getElementById('upi-scanner-status');
+    const tapBtn = document.getElementById('upi-tap-btn');
+    const tapLabelEl = document.getElementById('upi-tap-label');
+    const whatsappBtn = document.getElementById('upi-whatsapp-btn');
 
     let activeOrder = null;
 
+    const buildUpiUrl = (order) => {
+      if (!UPI_CONFIG.upiId || !order) return '';
+      const note = encodeURIComponent(`${order.title} (${order.diet})`);
+      return `upi://pay?pa=${encodeURIComponent(UPI_CONFIG.upiId)}&pn=${encodeURIComponent(
+        UPI_CONFIG.upiPayeeName
+      )}&am=${order.amountInr}&cu=INR&tn=${note}`;
+    };
+
     const setModalOpen = (show) => {
       if (!modal) return;
-      modal.classList.toggle('hidden', !show);
-      if (!show && statusEl) {
-        statusEl.classList.add('hidden');
-        statusEl.innerHTML = '';
+      if (show) {
+        modal.classList.remove('hidden', 'is-pop-open');
+        void modal.offsetWidth;
+        modal.classList.add('is-pop-open');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('is-pop-open');
+        if (statusEl) {
+          statusEl.classList.add('hidden');
+          statusEl.innerHTML = '';
+        }
       }
-      if (!show && errorEl) errorEl.classList.add('hidden');
     };
 
     document.querySelectorAll('.diet-pill').forEach((pill) => {
@@ -421,117 +431,67 @@
 
         activeOrder = { ...plan, diet };
         if (summaryEl) {
-          summaryEl.textContent = `${plan.title} · Diet: ${diet} · Total: ₹${plan.amountInr}`;
+          summaryEl.textContent = `${plan.title} · Diet: ${diet} · ₹${plan.amountInr}`;
         }
-        if (payLabelEl) {
-          payLabelEl.textContent = `Pay ₹${plan.amountInr} via Razorpay`;
+        if (tapLabelEl) {
+          tapLabelEl.textContent = `Tap to Pay ₹${plan.amountInr} via UPI App`;
         }
+
+        const upiUrl = buildUpiUrl(activeOrder);
+        if (upiUrl && qrImgEl && qrPlaceholderEl) {
+          qrImgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(
+            upiUrl
+          )}`;
+          qrImgEl.classList.remove('hidden');
+          qrPlaceholderEl.classList.add('hidden');
+          if (upiIdBadgeEl) {
+            upiIdBadgeEl.textContent = `UPI ID: ${UPI_CONFIG.upiId}`;
+            upiIdBadgeEl.classList.remove('hidden');
+          }
+        } else {
+          if (qrImgEl) {
+            qrImgEl.src = '';
+            qrImgEl.classList.add('hidden');
+          }
+          if (qrPlaceholderEl) qrPlaceholderEl.classList.remove('hidden');
+          if (upiIdBadgeEl) upiIdBadgeEl.classList.add('hidden');
+        }
+
+        if (whatsappBtn) {
+          const waMsg = encodeURIComponent(
+            `Hi Harshit! I just paid ₹${plan.amountInr} via UPI for "${plan.title}" (${diet} diet). Sharing my payment screenshot for the PDF!`
+          );
+          whatsappBtn.href = `https://wa.me/${UPI_CONFIG.whatsappNumber}?text=${waMsg}`;
+        }
+
         setModalOpen(true);
       });
     });
 
-    function getBuyerDetails() {
-      const name = document.getElementById('plan-buyer-name')?.value.trim() || '';
-      const email = document.getElementById('plan-buyer-email')?.value.trim() || '';
-      const phone = document.getElementById('plan-buyer-phone')?.value.trim() || '';
-      if (!name || !EMAIL_RE.test(email) || phone.replace(/\D/g, '').length < 8) {
-        if (errorEl) errorEl.classList.remove('hidden');
-        return null;
-      }
-      if (errorEl) errorEl.classList.add('hidden');
-      return { name, email, phone };
-    }
-
-    function showCheckoutStatus(htmlContent) {
-      if (!statusEl) return;
-      statusEl.innerHTML = htmlContent;
-      statusEl.classList.remove('hidden');
-    }
-
-    function buildEmailFallbackHref(buyer, order) {
-      const subject = encodeURIComponent(
-        `[Plan Order - ${order.title}] ${order.diet} (₹${order.amountInr})`
-      );
-      const body = encodeURIComponent(
-        `Hi Harshit,\n\nI would like to purchase:\nPlan: ${order.title}\nAmount: ₹${order.amountInr}\nDiet: ${order.diet}\nName: ${buyer.name}\nEmail: ${buyer.email}\nWhatsApp/Phone: ${buyer.phone}\n\nPlease share the UPI/Razorpay link so I can complete payment.`
-      );
-      return `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
-    }
-
-    if (form) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
+    if (tapBtn) {
+      tapBtn.addEventListener('click', () => {
         if (!activeOrder) return;
-        const buyer = getBuyerDetails();
-        if (!buyer) return;
+        const upiUrl = buildUpiUrl(activeOrder);
 
-        const paymentLink = PAYMENT_CONFIG.razorpayPaymentLinks[activeOrder.id];
-        if (paymentLink) {
-          window.open(paymentLink, '_blank', 'noopener,noreferrer');
-          showCheckoutStatus(
-            `Opened Razorpay Payment Link for <strong>${activeOrder.title} (${activeOrder.diet})</strong>.`
-          );
-          return;
-        }
-
-        if (PAYMENT_CONFIG.razorpayKeyId && typeof window.Razorpay === 'function') {
-          const rzp = new window.Razorpay({
-            key: PAYMENT_CONFIG.razorpayKeyId,
-            amount: activeOrder.amountPaise,
-            currency: 'INR',
-            name: 'Harshit Verma',
-            description: `${activeOrder.title} (${activeOrder.diet})`,
-            prefill: {
-              name: buyer.name,
-              email: buyer.email,
-              contact: buyer.phone,
-            },
-            notes: {
-              plan_id: activeOrder.id,
-              diet: activeOrder.diet,
-            },
-            theme: { color: '#2563EB' },
-            handler(response) {
-              showCheckoutStatus(
-                `Payment confirmed! Razorpay Payment ID: <strong>${response.razorpay_payment_id}</strong>. Your ${activeOrder.diet} blueprint will be sent to ${buyer.email}.`
-              );
-            },
-          });
-          rzp.open();
-          return;
-        }
-
-        const mailHref = buildEmailFallbackHref(buyer, activeOrder);
-        showCheckoutStatus(
-          `Razorpay Key ID / Payment Link is not configured yet in <code>PAYMENT_CONFIG</code>. <a href="${mailHref}" class="underline text-light-primary dark:text-cyan-accent font-semibold">Request UPI link via Email</a> for ${activeOrder.title} (${activeOrder.diet} · ₹${activeOrder.amountInr}).`
-        );
-      });
-    }
-
-    if (upiBtn) {
-      upiBtn.addEventListener('click', () => {
-        if (!activeOrder) return;
-        const buyer = getBuyerDetails();
-        if (!buyer) return;
-
-        if (PAYMENT_CONFIG.upiId) {
-          const note = encodeURIComponent(`${activeOrder.title} - ${activeOrder.diet}`);
-          const upiUrl = `upi://pay?pa=${encodeURIComponent(
-            PAYMENT_CONFIG.upiId
-          )}&pn=${encodeURIComponent(PAYMENT_CONFIG.upiPayeeName)}&am=${
-            activeOrder.amountInr
-          }&cu=INR&tn=${note}`;
+        if (upiUrl) {
+          if (statusEl) {
+            statusEl.innerHTML = `Opening UPI app for <strong>₹${activeOrder.amountInr}</strong> (${activeOrder.diet})…`;
+            statusEl.classList.remove('hidden');
+          }
           window.location.href = upiUrl;
-          showCheckoutStatus(
-            `Launching UPI app for <strong>₹${activeOrder.amountInr}</strong> (${activeOrder.diet}) to <code>${PAYMENT_CONFIG.upiId}</code>.`
-          );
           return;
         }
 
-        const mailHref = buildEmailFallbackHref(buyer, activeOrder);
-        showCheckoutStatus(
-          `Direct UPI ID is not configured yet in <code>PAYMENT_CONFIG.upiId</code>. <a href="${mailHref}" class="underline text-light-primary dark:text-cyan-accent font-semibold">Request UPI QR / link via Email</a>.`
-        );
+        if (statusEl) {
+          const mailSubject = encodeURIComponent(
+            `[UPI Payment Request - ${activeOrder.title}] ${activeOrder.diet} (₹${activeOrder.amountInr})`
+          );
+          const mailBody = encodeURIComponent(
+            `Hi Harshit,\n\nPlease share your UPI QR / ID for ${activeOrder.title} (${activeOrder.diet} · ₹${activeOrder.amountInr}).`
+          );
+          statusEl.innerHTML = `UPI ID is not set in <code>UPI_CONFIG.upiId</code> yet. <a href="mailto:${TARGET_EMAIL}?subject=${mailSubject}&body=${mailBody}" class="underline text-light-primary dark:text-cyan-accent font-semibold">Request UPI link via Email</a> or message on WhatsApp below.`;
+          statusEl.classList.remove('hidden');
+        }
       });
     }
 
@@ -576,28 +536,44 @@
     };
   }
 
-  // 6b. My Plans — Diet Selection & Razorpay / UPI Checkout
+  // 6b. My Plans — Diet Selection & Pop-Up UPI Scanner + Tap Flow
   function initPlansCheckout() {
     const selectedDiets = { plan50: null, plan70: null };
-    const modal = document.getElementById('plan-checkout-modal');
-    const closeBtn = document.getElementById('close-plan-checkout');
-    const summaryEl = document.getElementById('plan-checkout-summary');
-    const payLabelEl = document.getElementById('plan-pay-label');
-    const form = document.getElementById('plan-checkout-form');
-    const errorEl = document.getElementById('plan-checkout-error');
-    const statusEl = document.getElementById('plan-checkout-status');
-    const upiBtn = document.getElementById('plan-upi-btn');
+    const modal = document.getElementById('upi-scanner-modal');
+    const closeBtn = document.getElementById('close-upi-scanner');
+    const summaryEl = document.getElementById('upi-scanner-summary');
+    const qrImgEl = document.getElementById('upi-qr-img');
+    const qrPlaceholderEl = document.getElementById('upi-qr-placeholder');
+    const upiIdBadgeEl = document.getElementById('upi-id-badge');
+    const statusEl = document.getElementById('upi-scanner-status');
+    const tapBtn = document.getElementById('upi-tap-btn');
+    const tapLabelEl = document.getElementById('upi-tap-label');
+    const whatsappBtn = document.getElementById('upi-whatsapp-btn');
 
     let activeOrder = null;
 
+    const buildUpiUrl = (order) => {
+      if (!UPI_CONFIG.upiId || !order) return '';
+      const note = encodeURIComponent(`${order.title} (${order.diet})`);
+      return `upi://pay?pa=${encodeURIComponent(UPI_CONFIG.upiId)}&pn=${encodeURIComponent(
+        UPI_CONFIG.upiPayeeName
+      )}&am=${order.amountInr}&cu=INR&tn=${note}`;
+    };
+
     const setModalOpen = (show) => {
       if (!modal) return;
-      modal.classList.toggle('hidden', !show);
-      if (!show && statusEl) {
-        statusEl.classList.add('hidden');
-        statusEl.innerHTML = '';
+      if (show) {
+        modal.classList.remove('hidden', 'is-pop-open');
+        void modal.offsetWidth;
+        modal.classList.add('is-pop-open');
+      } else {
+        modal.classList.add('hidden');
+        modal.classList.remove('is-pop-open');
+        if (statusEl) {
+          statusEl.classList.add('hidden');
+          statusEl.innerHTML = '';
+        }
       }
-      if (!show && errorEl) errorEl.classList.add('hidden');
     };
 
     document.querySelectorAll('.diet-pill').forEach((pill) => {
@@ -633,117 +609,67 @@
 
         activeOrder = { ...plan, diet };
         if (summaryEl) {
-          summaryEl.textContent = `${plan.title} · Diet: ${diet} · Total: ₹${plan.amountInr}`;
+          summaryEl.textContent = `${plan.title} · Diet: ${diet} · ₹${plan.amountInr}`;
         }
-        if (payLabelEl) {
-          payLabelEl.textContent = `Pay ₹${plan.amountInr} via Razorpay`;
+        if (tapLabelEl) {
+          tapLabelEl.textContent = `Tap to Pay ₹${plan.amountInr} via UPI App`;
         }
+
+        const upiUrl = buildUpiUrl(activeOrder);
+        if (upiUrl && qrImgEl && qrPlaceholderEl) {
+          qrImgEl.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(
+            upiUrl
+          )}`;
+          qrImgEl.classList.remove('hidden');
+          qrPlaceholderEl.classList.add('hidden');
+          if (upiIdBadgeEl) {
+            upiIdBadgeEl.textContent = `UPI ID: ${UPI_CONFIG.upiId}`;
+            upiIdBadgeEl.classList.remove('hidden');
+          }
+        } else {
+          if (qrImgEl) {
+            qrImgEl.src = '';
+            qrImgEl.classList.add('hidden');
+          }
+          if (qrPlaceholderEl) qrPlaceholderEl.classList.remove('hidden');
+          if (upiIdBadgeEl) upiIdBadgeEl.classList.add('hidden');
+        }
+
+        if (whatsappBtn) {
+          const waMsg = encodeURIComponent(
+            `Hi Harshit! I just paid ₹${plan.amountInr} via UPI for "${plan.title}" (${diet} diet). Sharing my payment screenshot for the PDF!`
+          );
+          whatsappBtn.href = `https://wa.me/${UPI_CONFIG.whatsappNumber}?text=${waMsg}`;
+        }
+
         setModalOpen(true);
       });
     });
 
-    function getBuyerDetails() {
-      const name = document.getElementById('plan-buyer-name')?.value.trim() || '';
-      const email = document.getElementById('plan-buyer-email')?.value.trim() || '';
-      const phone = document.getElementById('plan-buyer-phone')?.value.trim() || '';
-      if (!name || !EMAIL_RE.test(email) || phone.replace(/\D/g, '').length < 8) {
-        if (errorEl) errorEl.classList.remove('hidden');
-        return null;
-      }
-      if (errorEl) errorEl.classList.add('hidden');
-      return { name, email, phone };
-    }
-
-    function showCheckoutStatus(htmlContent) {
-      if (!statusEl) return;
-      statusEl.innerHTML = htmlContent;
-      statusEl.classList.remove('hidden');
-    }
-
-    function buildEmailFallbackHref(buyer, order) {
-      const subject = encodeURIComponent(
-        `[Plan Order - ${order.title}] ${order.diet} (₹${order.amountInr})`
-      );
-      const body = encodeURIComponent(
-        `Hi Harshit,\n\nI would like to purchase:\nPlan: ${order.title}\nAmount: ₹${order.amountInr}\nDiet: ${order.diet}\nName: ${buyer.name}\nEmail: ${buyer.email}\nWhatsApp/Phone: ${buyer.phone}\n\nPlease share the UPI/Razorpay link so I can complete payment.`
-      );
-      return `mailto:${TARGET_EMAIL}?subject=${subject}&body=${body}`;
-    }
-
-    if (form) {
-      form.addEventListener('submit', (e) => {
-        e.preventDefault();
+    if (tapBtn) {
+      tapBtn.addEventListener('click', () => {
         if (!activeOrder) return;
-        const buyer = getBuyerDetails();
-        if (!buyer) return;
+        const upiUrl = buildUpiUrl(activeOrder);
 
-        const paymentLink = PAYMENT_CONFIG.razorpayPaymentLinks[activeOrder.id];
-        if (paymentLink) {
-          window.open(paymentLink, '_blank', 'noopener,noreferrer');
-          showCheckoutStatus(
-            `Opened Razorpay Payment Link for <strong>${activeOrder.title} (${activeOrder.diet})</strong>.`
-          );
-          return;
-        }
-
-        if (PAYMENT_CONFIG.razorpayKeyId && typeof window.Razorpay === 'function') {
-          const rzp = new window.Razorpay({
-            key: PAYMENT_CONFIG.razorpayKeyId,
-            amount: activeOrder.amountPaise,
-            currency: 'INR',
-            name: 'Harshit Verma',
-            description: `${activeOrder.title} (${activeOrder.diet})`,
-            prefill: {
-              name: buyer.name,
-              email: buyer.email,
-              contact: buyer.phone,
-            },
-            notes: {
-              plan_id: activeOrder.id,
-              diet: activeOrder.diet,
-            },
-            theme: { color: '#2563EB' },
-            handler(response) {
-              showCheckoutStatus(
-                `Payment confirmed! Razorpay Payment ID: <strong>${response.razorpay_payment_id}</strong>. Your ${activeOrder.diet} blueprint will be sent to ${buyer.email}.`
-              );
-            },
-          });
-          rzp.open();
-          return;
-        }
-
-        const mailHref = buildEmailFallbackHref(buyer, activeOrder);
-        showCheckoutStatus(
-          `Razorpay Key ID / Payment Link is not configured yet in <code>PAYMENT_CONFIG</code>. <a href="${mailHref}" class="underline text-light-primary dark:text-cyan-accent font-semibold">Request UPI link via Email</a> for ${activeOrder.title} (${activeOrder.diet} · ₹${activeOrder.amountInr}).`
-        );
-      });
-    }
-
-    if (upiBtn) {
-      upiBtn.addEventListener('click', () => {
-        if (!activeOrder) return;
-        const buyer = getBuyerDetails();
-        if (!buyer) return;
-
-        if (PAYMENT_CONFIG.upiId) {
-          const note = encodeURIComponent(`${activeOrder.title} - ${activeOrder.diet}`);
-          const upiUrl = `upi://pay?pa=${encodeURIComponent(
-            PAYMENT_CONFIG.upiId
-          )}&pn=${encodeURIComponent(PAYMENT_CONFIG.upiPayeeName)}&am=${
-            activeOrder.amountInr
-          }&cu=INR&tn=${note}`;
+        if (upiUrl) {
+          if (statusEl) {
+            statusEl.innerHTML = `Opening UPI app for <strong>₹${activeOrder.amountInr}</strong> (${activeOrder.diet})…`;
+            statusEl.classList.remove('hidden');
+          }
           window.location.href = upiUrl;
-          showCheckoutStatus(
-            `Launching UPI app for <strong>₹${activeOrder.amountInr}</strong> (${activeOrder.diet}) to <code>${PAYMENT_CONFIG.upiId}</code>.`
-          );
           return;
         }
 
-        const mailHref = buildEmailFallbackHref(buyer, activeOrder);
-        showCheckoutStatus(
-          `Direct UPI ID is not configured yet in <code>PAYMENT_CONFIG.upiId</code>. <a href="${mailHref}" class="underline text-light-primary dark:text-cyan-accent font-semibold">Request UPI QR / link via Email</a>.`
-        );
+        if (statusEl) {
+          const mailSubject = encodeURIComponent(
+            `[UPI Payment Request - ${activeOrder.title}] ${activeOrder.diet} (₹${activeOrder.amountInr})`
+          );
+          const mailBody = encodeURIComponent(
+            `Hi Harshit,\n\nPlease share your UPI QR / ID for ${activeOrder.title} (${activeOrder.diet} · ₹${activeOrder.amountInr}).`
+          );
+          statusEl.innerHTML = `UPI ID is not set in <code>UPI_CONFIG.upiId</code> yet. <a href="mailto:${TARGET_EMAIL}?subject=${mailSubject}&body=${mailBody}" class="underline text-light-primary dark:text-cyan-accent font-semibold">Request UPI link via Email</a> or message on WhatsApp below.`;
+          statusEl.classList.remove('hidden');
+        }
       });
     }
 
@@ -849,7 +775,8 @@
     let accX = 0;
     let accY = 0;
     let burstCount = 0;
-    let mouseLikeCount = 0;
+    let trackpadLikeCount = 0;
+    let lastAbsDy = 0;
     let lastWheelTime = 0;
     let isDrainingInertia = false;
 
@@ -889,30 +816,32 @@
       const dir = direction || TARGET_TO_DIRECTION[targetId] || 'fade';
 
       isTransitioning = true;
-      lockUntil = now + 650;
+      lockUntil = now + 620;
       if (transitionCleanupTimer) clearTimeout(transitionCleanupTimer);
 
       // Prepare incoming section off-screen in the requested 3D direction
       clearStageClasses(nextEl);
       nextEl.scrollTop = 0;
       nextEl.classList.add(`stage-enter-${dir}`);
-      // Force layout flush so the pre-entry transform commits before transitioning
+      // Flush layout before double-rAF so entry transform paints before transitioning
       void nextEl.offsetWidth;
 
       requestAnimationFrame(() => {
-        if (prevEl && prevEl !== nextEl) {
-          clearStageClasses(prevEl);
-          prevEl.classList.add(`stage-exit-${dir}`);
-        }
+        requestAnimationFrame(() => {
+          if (prevEl && prevEl !== nextEl) {
+            clearStageClasses(prevEl);
+            prevEl.classList.add(`stage-exit-${dir}`);
+          }
 
-        nextEl.classList.remove(`stage-enter-${dir}`);
-        nextEl.classList.add('is-stage-active');
-        currentSectionId = targetId;
-        updateIndicators(targetId);
+          nextEl.classList.remove(`stage-enter-${dir}`);
+          nextEl.classList.add('is-stage-active');
+          currentSectionId = targetId;
+          updateIndicators(targetId);
 
-        if (window.location.hash !== targetId && history.replaceState) {
-          history.replaceState(null, '', targetId);
-        }
+          if (window.location.hash !== targetId && history.replaceState) {
+            history.replaceState(null, '', targetId);
+          }
+        });
       });
 
       transitionCleanupTimer = setTimeout(() => {
@@ -975,13 +904,22 @@
         // Ignore line/page scroll units typical of notched mouse wheels
         if (e.deltaMode !== 0) return;
 
+        // Prevent browser back/forward history swipe on horizontal trackpad gestures
+        const absDx = Math.abs(e.deltaX);
+        const absDy = Math.abs(e.deltaY);
+        if (absDx > absDy && absDx > 2) {
+          e.preventDefault();
+        }
+
         const now = Date.now();
-        if (now - lastWheelTime > 180) {
+        const dt = now - lastWheelTime;
+        if (dt > 180) {
           isDrainingInertia = false;
           accX = 0;
           accY = 0;
           burstCount = 0;
-          mouseLikeCount = 0;
+          trackpadLikeCount = 0;
+          lastAbsDy = 0;
         }
         lastWheelTime = now;
 
@@ -989,19 +927,16 @@
           return;
         }
 
-        const absDx = Math.abs(e.deltaX);
-        const absDy = Math.abs(e.deltaY);
-        const isExact100Step = e.deltaX === 0 && e.deltaY !== 0 && absDy % 100 === 0;
-        const isExact120WheelDelta =
-          e.deltaX === 0 &&
-          typeof e.wheelDeltaY === 'number' &&
-          e.wheelDeltaY !== 0 &&
-          Math.abs(e.wheelDeltaY) % 120 === 0 &&
-          absDy >= 50;
+        const isTrackpadEvent =
+          e.deltaX !== 0 ||
+          !Number.isInteger(e.deltaY) ||
+          (absDy > 0 && absDy < 85) ||
+          (burstCount >= 1 && dt < 45 && absDy !== lastAbsDy);
 
-        if (isExact100Step || isExact120WheelDelta) {
-          mouseLikeCount += 1;
+        if (isTrackpadEvent) {
+          trackpadLikeCount += 1;
         }
+        lastAbsDy = absDy;
 
         accX += e.deltaX;
         accY += e.deltaY;
@@ -1014,20 +949,20 @@
         let triggeredDir = null;
 
         // Horizontal trackpad swipe
-        if (absAccX >= 70 && absAccX > absAccY * 1.25) {
+        if (absAccX >= 55 && absAccX > absAccY * 1.15) {
           triggeredDir = accX < 0 ? 'left' : 'right';
         }
-        // Vertical trackpad swipe (reject pure notched mouse-wheel bursts)
+        // Vertical trackpad swipe (reject uniform notched mouse-wheel scrolling)
         else if (
           burstCount >= 2 &&
-          mouseLikeCount < burstCount &&
-          absAccY >= 90 &&
-          absAccY > absAccX * 1.25
+          trackpadLikeCount > 0 &&
+          absAccY >= 80 &&
+          absAccY > absAccX * 1.15
         ) {
           const goingUp = accY < 0;
-          const atTop = !activeEl || activeEl.scrollTop <= 2;
+          const atTop = !activeEl || activeEl.scrollTop <= 4;
           const atBottom =
-            !activeEl || activeEl.scrollTop + activeEl.clientHeight >= activeEl.scrollHeight - 2;
+            !activeEl || activeEl.scrollTop + activeEl.clientHeight >= activeEl.scrollHeight - 6;
 
           if (goingUp && atTop) {
             triggeredDir = 'up';
@@ -1042,7 +977,8 @@
           accX = 0;
           accY = 0;
           burstCount = 0;
-          mouseLikeCount = 0;
+          trackpadLikeCount = 0;
+          lastAbsDy = 0;
 
           const targetId = DIRECTION_TARGETS[triggeredDir];
           if (targetId && targetId !== currentSectionId) {
@@ -1053,7 +989,7 @@
       { passive: false }
     );
 
-    // Keyboard Arrow-Key Navigation (Laptop/Desktop Only) & Modal Escape
+    // Keyboard Arrow-Key & Home Navigation (Laptop/Desktop Only) & Modal Escape
     window.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (lightboxApi && lightboxApi.isOpen()) lightboxApi.close();
@@ -1073,6 +1009,12 @@
         (planModalApi && planModalApi.isOpen())
       )
         return;
+
+      if (e.key === 'Home') {
+        e.preventDefault();
+        navigateTo('#hero', 'fade');
+        return;
+      }
 
       const keyToDir = {
         ArrowLeft: 'left',

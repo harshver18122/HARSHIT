@@ -749,7 +749,7 @@ globalThis.tailwind.config = {
             <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">07 / MY PLANS</span>
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">My Plans</h2>
           </div>
-          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Instant UPI / Razorpay checkout · Pick your diet first</p>
+          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Instant UPI Tap &amp; Scan · Pick your diet first</p>
         </div>
 
         <div class="grid grid-cols-1 lg:grid-cols-2 gap-gutter-lg items-stretch">
@@ -805,8 +805,8 @@ globalThis.tailwind.config = {
               <p id="plan50-diet-hint" class="hidden font-body text-body-sm text-light-error dark:text-dark-error">Please pick your diet (Veg, Egg, or Non-veg) before paying.</p>
 
               <button type="button" data-buy-plan="plan50" class="buy-plan-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface border border-light-primary/40 dark:border-cyan-accent/50 font-label text-label-lg hover:bg-light-primary-container hover:text-light-on-primary dark:hover:bg-electric-blue dark:hover:text-white transition-colors">
-                <span>Get ₹50 Plan via Razorpay / UPI</span>
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_scanner</span>
+                <span>Pay ₹50 via UPI</span>
               </button>
 
               <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">
@@ -870,8 +870,8 @@ globalThis.tailwind.config = {
               <p id="plan70-diet-hint" class="hidden font-body text-body-sm text-light-error dark:text-dark-error">Please pick your diet (Veg, Egg, or Non-veg) before paying.</p>
 
               <button type="button" data-buy-plan="plan70" class="buy-plan-btn w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-xl py-gutter-sm rounded-full bg-light-primary-container dark:bg-dark-primary-container text-light-on-primary dark:text-dark-on-primary-container font-label text-label-lg shadow-md hover:opacity-90 transition-opacity">
-                <span>Get ₹70 Plan via Razorpay / UPI</span>
-                <span class="material-symbols-outlined text-title-md" aria-hidden="true">arrow_forward</span>
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_scanner</span>
+                <span>Pay ₹70 via UPI</span>
               </button>
 
               <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant text-center">
@@ -1053,51 +1053,57 @@ globalThis.tailwind.config = {
       </div>
     </div>
 
-    <!-- Plan Checkout Modal (Razorpay / UPI) -->
-    <div id="plan-checkout-modal" class="hidden fixed inset-0 z-50 bg-dark-surface-container-lowest/90 backdrop-blur-md flex items-center justify-center p-gutter-md md:p-gutter-xl" role="dialog" aria-modal="true" aria-labelledby="plan-checkout-title">
-      <div class="max-w-lg w-full bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-xl border border-light-outline-variant dark:border-electric-blue/40 p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md shadow-2xl">
+    <!-- Pop-Up UPI Scanner & Tap Modal -->
+    <div id="upi-scanner-modal" class="hidden fixed inset-0 z-50 bg-dark-surface-container-lowest/90 backdrop-blur-md flex items-center justify-center p-gutter-md md:p-gutter-xl" role="dialog" aria-modal="true" aria-labelledby="upi-scanner-title">
+      <div class="upi-scanner-card max-w-md w-full bg-light-surface-container-lowest dark:bg-dark-surface-container rounded-xl border border-light-outline-variant dark:border-cyan-accent/45 p-gutter-lg md:p-gutter-xl flex flex-col gap-gutter-md shadow-2xl">
         <header class="flex items-start justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
-            <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">RAZORPAY &amp; UPI CHECKOUT</span>
-            <h3 id="plan-checkout-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Plan Checkout</h3>
-            <p id="plan-checkout-summary" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
+            <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">INSTANT UPI SCAN &amp; TAP</span>
+            <h3 id="upi-scanner-title" class="font-headline text-headline-md text-light-on-surface dark:text-dark-on-surface">Scan or Tap to Pay</h3>
+            <p id="upi-scanner-summary" class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></p>
           </div>
-          <button id="close-plan-checkout" type="button" aria-label="Close checkout" class="w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface flex items-center justify-center">
+          <button id="close-upi-scanner" type="button" aria-label="Close UPI scanner" class="w-10 h-10 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface flex items-center justify-center hover:border hover:border-cyan-accent/50">
             <span class="material-symbols-outlined" aria-hidden="true">close</span>
           </button>
         </header>
 
-        <form id="plan-checkout-form" class="flex flex-col gap-gutter-sm" novalidate>
-          <div class="flex flex-col gap-gutter-xs">
-            <label for="plan-buyer-name" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Full Name *</label>
-            <input id="plan-buyer-name" type="text" required placeholder="Your full name" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md">
-          </div>
+        <!-- Animated Pop Scanner Frame -->
+        <div class="relative mx-auto w-60 h-60 p-4 rounded-2xl bg-white border border-light-outline-variant/60 shadow-inner flex items-center justify-center overflow-hidden">
+          <!-- 4 Viewfinder Corners -->
+          <span class="absolute top-2.5 left-2.5 w-6 h-6 border-t-[3px] border-l-[3px] border-cyan-accent rounded-tl-md pointer-events-none" aria-hidden="true"></span>
+          <span class="absolute top-2.5 right-2.5 w-6 h-6 border-t-[3px] border-r-[3px] border-cyan-accent rounded-tr-md pointer-events-none" aria-hidden="true"></span>
+          <span class="absolute bottom-2.5 left-2.5 w-6 h-6 border-b-[3px] border-l-[3px] border-cyan-accent rounded-bl-md pointer-events-none" aria-hidden="true"></span>
+          <span class="absolute bottom-2.5 right-2.5 w-6 h-6 border-b-[3px] border-r-[3px] border-cyan-accent rounded-br-md pointer-events-none" aria-hidden="true"></span>
 
-          <div class="grid grid-cols-1 sm:grid-cols-2 gap-gutter-sm">
-            <div class="flex flex-col gap-gutter-xs">
-              <label for="plan-buyer-email" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">Email (for PDF delivery) *</label>
-              <input id="plan-buyer-email" type="email" required placeholder="you@domain.com" class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md">
-            </div>
-            <div class="flex flex-col gap-gutter-xs">
-              <label for="plan-buyer-phone" class="font-label text-label-md text-light-on-surface dark:text-dark-on-surface">WhatsApp / Phone *</label>
-              <input id="plan-buyer-phone" type="tel" required placeholder="+91 98..." class="rounded border border-light-outline-variant dark:border-dark-outline-variant bg-light-surface dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface px-gutter-md py-gutter-sm font-body text-body-md">
-            </div>
-          </div>
+          <!-- Sweeping Cyan Laser Scan Beam -->
+          <div class="upi-scanner-beam" aria-hidden="true"></div>
 
-          <p id="plan-checkout-error" class="hidden font-body text-body-sm text-light-error dark:text-dark-error">Please enter your name, a valid email address, and your WhatsApp/phone number.</p>
-          <div id="plan-checkout-status" class="hidden p-gutter-md rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-cyan-accent/35 font-body text-body-sm text-light-on-surface dark:text-dark-on-surface"></div>
+          <!-- Live QR Image (when UPI_CONFIG.upiId is configured) -->
+          <img id="upi-qr-img" src="" alt="Scan UPI QR Code" class="hidden w-48 h-48 object-contain">
 
-          <div class="flex flex-col sm:flex-row gap-gutter-sm pt-gutter-xs">
-            <button type="submit" id="plan-razorpay-btn" class="flex-1 inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary-container dark:bg-electric-blue text-light-on-primary font-label text-label-lg shadow-md hover:opacity-90 transition-opacity">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">payments</span>
-              <span id="plan-pay-label">Pay via Razorpay / UPI</span>
-            </button>
-            <button type="button" id="plan-upi-btn" class="inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant dark:border-electric-blue/40 text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:border-light-primary dark:hover:border-cyan-accent transition-colors">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">qr_code_2</span>
-              <span>UPI App</span>
-            </button>
+          <!-- Setup Notice (shown inside scanner frame if UPI VPA is not yet set) -->
+          <div id="upi-qr-placeholder" class="hidden flex flex-col items-center justify-center text-center gap-2 px-3">
+            <span class="material-symbols-outlined text-4xl text-light-primary" aria-hidden="true">qr_code_2</span>
+            <p class="font-title text-title-md text-slate-900">UPI QR Ready</p>
+            <p class="font-body text-[12px] text-slate-600">Add your UPI ID in <code>UPI_CONFIG.upiId</code> to display your live QR code.</p>
           </div>
-        </form>
+        </div>
+
+        <div id="upi-id-badge" class="hidden text-center font-mono text-mono-sm text-light-on-surface dark:text-dark-on-surface-variant"></div>
+
+        <div id="upi-scanner-status" class="hidden p-gutter-sm rounded-lg bg-light-surface-container-low dark:bg-dark-surface-container-low border border-light-outline-variant/60 dark:border-cyan-accent/35 font-body text-body-sm text-center text-light-on-surface dark:text-dark-on-surface"></div>
+
+        <div class="flex flex-col gap-gutter-sm pt-gutter-xs">
+          <button type="button" id="upi-tap-btn" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full bg-light-primary-container dark:bg-electric-blue text-light-on-primary font-label text-label-lg shadow-md hover:opacity-90 transition-opacity">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">touch_app</span>
+            <span id="upi-tap-label">Tap to Pay via UPI App</span>
+          </button>
+
+          <a id="upi-whatsapp-btn" href="https://wa.me/919760058365" target="_blank" rel="noreferrer" class="w-full inline-flex items-center justify-center gap-gutter-xs px-gutter-lg py-gutter-sm rounded-full border border-light-outline-variant dark:border-electric-blue/40 text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:border-light-primary dark:hover:border-cyan-accent transition-colors">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">chat</span>
+            <span>Send Screenshot on WhatsApp for PDF</span>
+          </a>
+        </div>
       </div>
     </div>
 
@@ -1173,7 +1179,6 @@ globalThis.tailwind.config = {
 
   </div>
 
-  <script src="https://checkout.razorpay.com/v1/checkout.js" defer></script>
   <script defer src="js/wallpaper.js"></script>
   <script defer src="js/app.js"></script>
 </body>
