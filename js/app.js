@@ -187,13 +187,16 @@
     });
   }
 
-  // 4. Lightbox for Gallery & Verified Credentials
+  // 4. Lightbox for Gallery & Verified Credentials (Image + PDF Support)
   function initLightbox() {
     const lightbox = document.getElementById('media-lightbox');
     const titleEl = document.getElementById('lightbox-title');
     const subtitleEl = document.getElementById('lightbox-subtitle');
+    const openTabEl = document.getElementById('lightbox-open-tab');
     const imageWrap = document.getElementById('lightbox-image-wrap');
     const imgEl = document.getElementById('lightbox-img');
+    const pdfWrap = document.getElementById('lightbox-pdf-wrap');
+    const pdfEl = document.getElementById('lightbox-pdf');
     const certWrap = document.getElementById('lightbox-cert-wrap');
     const certNameEl = document.getElementById('lightbox-cert-name');
     const certIdEl = document.getElementById('lightbox-cert-id');
@@ -205,16 +208,39 @@
     function close() {
       lightbox.classList.add('hidden');
       if (imgEl) imgEl.src = '';
+      if (pdfEl) pdfEl.src = '';
+      if (openTabEl) openTabEl.classList.add('hidden');
     }
 
-    function openImage(title, subtitle, src) {
-      if (titleEl) titleEl.textContent = title || 'Gallery Preview';
+    function openImage(title, subtitle, src, showOpenTab) {
+      if (titleEl) titleEl.textContent = title || 'Preview';
       if (subtitleEl) subtitleEl.textContent = subtitle || 'Creative Portfolio';
       if (certWrap) certWrap.classList.add('hidden');
+      if (pdfWrap) pdfWrap.classList.add('hidden');
+      if (pdfEl) pdfEl.src = '';
       if (imageWrap) imageWrap.classList.remove('hidden');
       if (imgEl) {
         imgEl.src = src;
         imgEl.alt = title || 'Portfolio preview';
+      }
+      if (openTabEl) {
+        openTabEl.href = src;
+        openTabEl.classList.toggle('hidden', !showOpenTab);
+      }
+      lightbox.classList.remove('hidden');
+    }
+
+    function openPdf(title, subtitle, src) {
+      if (titleEl) titleEl.textContent = title || 'Certificate';
+      if (subtitleEl) subtitleEl.textContent = subtitle || '';
+      if (certWrap) certWrap.classList.add('hidden');
+      if (imageWrap) imageWrap.classList.add('hidden');
+      if (imgEl) imgEl.src = '';
+      if (pdfWrap) pdfWrap.classList.remove('hidden');
+      if (pdfEl) pdfEl.src = `${src}#view=FitH`;
+      if (openTabEl) {
+        openTabEl.href = src;
+        openTabEl.classList.remove('hidden');
       }
       lightbox.classList.remove('hidden');
     }
@@ -223,6 +249,8 @@
       if (titleEl) titleEl.textContent = title || 'Credential';
       if (subtitleEl) subtitleEl.textContent = org || '';
       if (imageWrap) imageWrap.classList.add('hidden');
+      if (pdfWrap) pdfWrap.classList.add('hidden');
+      if (openTabEl) openTabEl.classList.add('hidden');
       if (certWrap) certWrap.classList.remove('hidden');
       if (certNameEl) certNameEl.textContent = title || '';
       if (certIdEl) certIdEl.textContent = id || '';
@@ -232,12 +260,20 @@
 
     document.querySelectorAll('.view-cert-btn').forEach((btn) => {
       btn.addEventListener('click', () => {
-        openCredential(
-          btn.dataset.certTitle,
-          btn.dataset.certOrg,
-          btn.dataset.certId,
-          btn.dataset.certSkills
-        );
+        const file = btn.dataset.certFile;
+        const kind = btn.dataset.certKind;
+        if (file && kind === 'pdf') {
+          openPdf(btn.dataset.certTitle, btn.dataset.certOrg, file);
+        } else if (file) {
+          openImage(btn.dataset.certTitle, btn.dataset.certOrg, file, true);
+        } else {
+          openCredential(
+            btn.dataset.certTitle,
+            btn.dataset.certOrg,
+            btn.dataset.certId,
+            btn.dataset.certSkills
+          );
+        }
       });
     });
 
