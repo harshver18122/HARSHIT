@@ -187,14 +187,20 @@
     });
   }
 
-  // 4. Lightbox for Gallery & Verified Credentials (Image + PDF Support)
+  // 4. Lightbox for Gallery (All-Photos Pop-Up Grid + Swipe/Tap) & Certificates
   function initLightbox() {
     const lightbox = document.getElementById('media-lightbox');
     const titleEl = document.getElementById('lightbox-title');
     const subtitleEl = document.getElementById('lightbox-subtitle');
     const openTabEl = document.getElementById('lightbox-open-tab');
+    const gridToggleBtn = document.getElementById('lightbox-grid-toggle');
     const imageWrap = document.getElementById('lightbox-image-wrap');
     const imgEl = document.getElementById('lightbox-img');
+    const prevBtn = document.getElementById('lightbox-prev-btn');
+    const nextBtn = document.getElementById('lightbox-next-btn');
+    const counterEl = document.getElementById('lightbox-counter');
+    const allGridEl = document.getElementById('lightbox-all-grid');
+    const openAllGalleryBtn = document.getElementById('open-gallery-all-btn');
     const pdfWrap = document.getElementById('lightbox-pdf-wrap');
     const pdfEl = document.getElementById('lightbox-pdf');
     const certWrap = document.getElementById('lightbox-cert-wrap');
@@ -205,18 +211,132 @@
 
     if (!lightbox) return;
 
+    const galleryItems = Array.from(document.querySelectorAll('.gallery-item')).map((el, idx) => ({
+      index: idx,
+      category: el.dataset.galleryCategory || 'GALLERY',
+      title: el.dataset.galleryTitle || 'Gallery Item',
+      subtitle: el.dataset.gallerySubtitle || 'Creative Portfolio',
+      src: el.dataset.galleryImg || '',
+    }));
+
+    let galleryMode = false;
+    let galleryGridVisible = false;
+    let currentGalleryIndex = 0;
+
+    function setGalleryControlsVisible(show) {
+      if (prevBtn) prevBtn.classList.toggle('hidden', !show);
+      if (nextBtn) nextBtn.classList.toggle('hidden', !show);
+      if (counterEl) counterEl.classList.toggle('hidden', !show);
+    }
+
+    function updateGridToggleLabel() {
+      if (!gridToggleBtn) return;
+      const icon = gridToggleBtn.querySelector('.material-symbols-outlined');
+      const label = gridToggleBtn.querySelector('span:last-child');
+      if (icon) icon.textContent = galleryGridVisible ? 'photo' : 'grid_view';
+      if (label) label.textContent = galleryGridVisible ? 'Swipe View' : 'All Photos';
+    }
+
+    function renderAllGrid() {
+      if (!allGridEl) return;
+      allGridEl.innerHTML = '';
+      galleryItems.forEach((item, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className =
+          'group text-left rounded-lg overflow-hidden border border-light-outline-variant/60 dark:border-electric-blue/30 bg-light-surface-container-low dark:bg-dark-surface-container-low hover:border-cyan-accent transition-all flex flex-col';
+        btn.innerHTML = `
+          <div class="aspect-[4/3] w-full overflow-hidden">
+            <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
+          </div>
+          <div class="p-2.5 flex flex-col gap-0.5">
+            <span class="font-mono text-[11px] text-light-secondary dark:text-cyan-accent">${item.category}</span>
+            <span class="font-title text-xs text-light-on-surface dark:text-dark-on-surface line-clamp-1">${item.title}</span>
+          </div>
+        `;
+        btn.addEventListener('click', () => openGalleryItem(idx));
+        allGridEl.appendChild(btn);
+      });
+    }
+
     function close() {
       lightbox.classList.add('hidden');
+      galleryMode = false;
+      galleryGridVisible = false;
       if (imgEl) imgEl.src = '';
       if (pdfEl) pdfEl.src = '';
       if (openTabEl) openTabEl.classList.add('hidden');
+      if (gridToggleBtn) gridToggleBtn.classList.add('hidden');
+      if (allGridEl) allGridEl.classList.add('hidden');
+      setGalleryControlsVisible(false);
+    }
+
+    function openGalleryItem(index) {
+      if (!galleryItems.length) return;
+      galleryMode = true;
+      galleryGridVisible = false;
+      currentGalleryIndex = (index + galleryItems.length) % galleryItems.length;
+      const item = galleryItems[currentGalleryIndex];
+
+      if (titleEl) titleEl.textContent = item.title;
+      if (subtitleEl) subtitleEl.textContent = `${item.subtitle} · Swipe or tap to view`;
+      if (certWrap) certWrap.classList.add('hidden');
+      if (pdfWrap) pdfWrap.classList.add('hidden');
+      if (allGridEl) allGridEl.classList.add('hidden');
+      if (pdfEl) pdfEl.src = '';
+      if (imageWrap) imageWrap.classList.remove('hidden');
+      if (imgEl) {
+        imgEl.src = item.src;
+        imgEl.alt = item.title;
+      }
+      if (openTabEl) openTabEl.classList.add('hidden');
+      if (gridToggleBtn) {
+        gridToggleBtn.classList.remove('hidden');
+        updateGridToggleLabel();
+      }
+      setGalleryControlsVisible(galleryItems.length > 1);
+      if (counterEl) {
+        counterEl.textContent = `${currentGalleryIndex + 1} / ${galleryItems.length}`;
+      }
+      lightbox.classList.remove('hidden');
+    }
+
+    function openAllPhotosGrid() {
+      if (!galleryItems.length) return;
+      galleryMode = true;
+      galleryGridVisible = true;
+      renderAllGrid();
+
+      if (titleEl) titleEl.textContent = 'Creative Studio — All Showcase Photos';
+      if (subtitleEl) subtitleEl.textContent = `${galleryItems.length} items · Tap any item to swipe or view full screen`;
+      if (certWrap) certWrap.classList.add('hidden');
+      if (pdfWrap) pdfWrap.classList.add('hidden');
+      if (imageWrap) imageWrap.classList.add('hidden');
+      if (openTabEl) openTabEl.classList.add('hidden');
+      if (allGridEl) allGridEl.classList.remove('hidden');
+      if (gridToggleBtn) {
+        gridToggleBtn.classList.remove('hidden');
+        updateGridToggleLabel();
+      }
+      setGalleryControlsVisible(false);
+      lightbox.classList.remove('hidden');
+    }
+
+    function stepGallery(delta) {
+      if (!galleryMode || galleryGridVisible || galleryItems.length < 2) return;
+      openGalleryItem(currentGalleryIndex + delta);
     }
 
     function openImage(title, subtitle, src, showOpenTab) {
+      galleryMode = false;
+      galleryGridVisible = false;
       if (titleEl) titleEl.textContent = title || 'Preview';
       if (subtitleEl) subtitleEl.textContent = subtitle || 'Creative Portfolio';
       if (certWrap) certWrap.classList.add('hidden');
       if (pdfWrap) pdfWrap.classList.add('hidden');
+      if (allGridEl) allGridEl.classList.add('hidden');
+      if (gridToggleBtn) gridToggleBtn.classList.add('hidden');
+      setGalleryControlsVisible(false);
       if (pdfEl) pdfEl.src = '';
       if (imageWrap) imageWrap.classList.remove('hidden');
       if (imgEl) {
@@ -231,10 +351,15 @@
     }
 
     function openPdf(title, subtitle, src) {
+      galleryMode = false;
+      galleryGridVisible = false;
       if (titleEl) titleEl.textContent = title || 'Certificate';
       if (subtitleEl) subtitleEl.textContent = subtitle || '';
       if (certWrap) certWrap.classList.add('hidden');
       if (imageWrap) imageWrap.classList.add('hidden');
+      if (allGridEl) allGridEl.classList.add('hidden');
+      if (gridToggleBtn) gridToggleBtn.classList.add('hidden');
+      setGalleryControlsVisible(false);
       if (imgEl) imgEl.src = '';
       if (pdfWrap) pdfWrap.classList.remove('hidden');
       if (pdfEl) pdfEl.src = `${src}#view=FitH`;
@@ -246,11 +371,16 @@
     }
 
     function openCredential(title, org, id, skills) {
+      galleryMode = false;
+      galleryGridVisible = false;
       if (titleEl) titleEl.textContent = title || 'Credential';
       if (subtitleEl) subtitleEl.textContent = org || '';
       if (imageWrap) imageWrap.classList.add('hidden');
       if (pdfWrap) pdfWrap.classList.add('hidden');
+      if (allGridEl) allGridEl.classList.add('hidden');
       if (openTabEl) openTabEl.classList.add('hidden');
+      if (gridToggleBtn) gridToggleBtn.classList.add('hidden');
+      setGalleryControlsVisible(false);
       if (certWrap) certWrap.classList.remove('hidden');
       if (certNameEl) certNameEl.textContent = title || '';
       if (certIdEl) certIdEl.textContent = id || '';
@@ -277,14 +407,8 @@
       });
     });
 
-    document.querySelectorAll('.gallery-item').forEach((card) => {
-      const trigger = () =>
-        openImage(
-          card.dataset.galleryTitle,
-          card.dataset.gallerySubtitle,
-          card.dataset.galleryImg
-        );
-
+    document.querySelectorAll('.gallery-item').forEach((card, idx) => {
+      const trigger = () => openGalleryItem(idx);
       card.addEventListener('click', trigger);
       card.addEventListener('keydown', (e) => {
         if (e.key === 'Enter' || e.key === ' ') {
@@ -292,6 +416,81 @@
           trigger();
         }
       });
+    });
+
+    if (openAllGalleryBtn) {
+      openAllGalleryBtn.addEventListener('click', openAllPhotosGrid);
+    }
+
+    if (gridToggleBtn) {
+      gridToggleBtn.addEventListener('click', () => {
+        if (!galleryMode) return;
+        if (galleryGridVisible) {
+          openGalleryItem(currentGalleryIndex);
+        } else {
+          openAllPhotosGrid();
+        }
+      });
+    }
+
+    if (prevBtn) prevBtn.addEventListener('click', () => stepGallery(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => stepGallery(1));
+
+    // Touch swipe & trackpad horizontal swipe inside gallery lightbox
+    if (imageWrap) {
+      let touchStartX = 0;
+      let touchStartY = 0;
+      let lastWheelNav = 0;
+
+      imageWrap.addEventListener(
+        'touchstart',
+        (e) => {
+          if (!e.touches || !e.touches.length) return;
+          touchStartX = e.touches[0].clientX;
+          touchStartY = e.touches[0].clientY;
+        },
+        { passive: true }
+      );
+
+      imageWrap.addEventListener(
+        'touchend',
+        (e) => {
+          if (!galleryMode || galleryGridVisible || !e.changedTouches || !e.changedTouches.length)
+            return;
+          const dx = e.changedTouches[0].clientX - touchStartX;
+          const dy = e.changedTouches[0].clientY - touchStartY;
+          if (Math.abs(dx) >= 40 && Math.abs(dx) > Math.abs(dy)) {
+            stepGallery(dx < 0 ? 1 : -1);
+          }
+        },
+        { passive: true }
+      );
+
+      imageWrap.addEventListener(
+        'wheel',
+        (e) => {
+          if (!galleryMode || galleryGridVisible) return;
+          if (Math.abs(e.deltaX) >= 35 && Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+            e.preventDefault();
+            const now = Date.now();
+            if (now - lastWheelNav < 380) return;
+            lastWheelNav = now;
+            stepGallery(e.deltaX > 0 ? 1 : -1);
+          }
+        },
+        { passive: false }
+      );
+    }
+
+    window.addEventListener('keydown', (e) => {
+      if (!galleryMode || galleryGridVisible || lightbox.classList.contains('hidden')) return;
+      if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        stepGallery(-1);
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        stepGallery(1);
+      }
     });
 
     if (closeBtn) closeBtn.addEventListener('click', close);

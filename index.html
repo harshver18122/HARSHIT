@@ -604,11 +604,17 @@ globalThis.tailwind.config = {
             <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">05 / CREATIVE STUDIO</span>
             <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Gallery</h2>
           </div>
-          <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Visual Storytelling · Short-Form Reels · Canva Design · Fitness Discipline</p>
+          <div class="flex flex-wrap items-center gap-gutter-md">
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Photography · Reels · Graphic Design (Canva)</p>
+            <button id="open-gallery-all-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container/10 dark:bg-electric-blue/20 text-light-primary dark:text-cyan-accent border border-light-primary/30 dark:border-electric-blue/40 font-label text-label-md hover:bg-light-primary-container hover:text-light-on-primary transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">grid_view</span>
+              <span>View All Photos</span>
+            </button>
+          </div>
         </div>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md md:gap-gutter-lg items-stretch">
-          <article tabindex="0" role="button" data-gallery-title="Urban Geometry &amp; Light — Photography" data-gallery-subtitle="Visual Composition &amp; Photography" data-gallery-img="https://lh3.googleusercontent.com/aida/ALJJyrBfL_n-BBcE6HtfZkYlGyt-tPgDUyD0iamnQmsuP6ap7ggOIpVYPgl2mVi4ThwV9sf8UOmKRKu4opEpAL8_CKhU1o4khskU-fzPLWDa9M-MXpda8p_uqMh9huD_rAe9JE-l04fTfxL12KA9Y4HIMXAJeN2BPRqXfeS-x1QnOSaqum7ir3ApNOLA2ZP2OsWU72WIm-HlKyNP2BIbx5YW9S5QyABLP2sJ6q_gOSKqZaYwaWZeormnqw" class="gallery-item cursor-pointer group text-left rounded-xl md:rounded-lg overflow-hidden bg-light-surface-container-lowest/85 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/25 shadow-lg transition-transform duration-state-change hover:-translate-y-1 flex flex-col">
+          <article tabindex="0" role="button" data-gallery-index="0" data-gallery-category="PHOTOGRAPHY" data-gallery-title="Urban Geometry &amp; Light — Photography" data-gallery-subtitle="Visual Composition &amp; Photography" data-gallery-img="https://lh3.googleusercontent.com/aida/ALJJyrBfL_n-BBcE6HtfZkYlGyt-tPgDUyD0iamnQmsuP6ap7ggOIpVYPgl2mVi4ThwV9sf8UOmKRKu4opEpAL8_CKhU1o4khskU-fzPLWDa9M-MXpda8p_uqMh9huD_rAe9JE-l04fTfxL12KA9Y4HIMXAJeN2BPRqXfeS-x1QnOSaqum7ir3ApNOLA2ZP2OsWU72WIm-HlKyNP2BIbx5YW9S5QyABLP2sJ6q_gOSKqZaYwaWZeormnqw" class="gallery-item cursor-pointer group text-left rounded-xl md:rounded-lg overflow-hidden bg-light-surface-container-lowest/85 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/25 shadow-lg transition-transform duration-state-change hover:-translate-y-1 flex flex-col">
             <div class="aspect-[4/3] w-full overflow-hidden">
               <img src="https://lh3.googleusercontent.com/aida/ALJJyrBfL_n-BBcE6HtfZkYlGyt-tPgDUyD0iamnQmsuP6ap7ggOIpVYPgl2mVi4ThwV9sf8UOmKRKu4opEpAL8_CKhU1o4khskU-fzPLWDa9M-MXpda8p_uqMh9huD_rAe9JE-l04fTfxL12KA9Y4HIMXAJeN2BPRqXfeS-x1QnOSaqum7ir3ApNOLA2ZP2OsWU72WIm-HlKyNP2BIbx5YW9S5QyABLP2sJ6q_gOSKqZaYwaWZeormnqw" alt="Photography showcase" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
             </div>
@@ -618,7 +624,7 @@ globalThis.tailwind.config = {
             </div>
           </article>
 
-          <article tabindex="0" role="button" data-gallery-title="Short-Form Reels &amp; Visual Storytelling — Content Creation" data-gallery-subtitle="Instagram Reels &amp; Video Pacing" data-gallery-img="https://lh3.googleusercontent.com/aida/ALJJyrBq5kM59pJ4JjkB0D2l7E1Ke_aWg2sTMDuDX6LhdEaDXwSYtiXkxaGSKJYT2Utg_UkiyCNSUtht1CB_XOc8-jrqsKD1FnKB-kDXZMbGbWmkTjSPyJFM0WDjQQp4GUVXt9X4F4pKqrysIY3AjsiM_ePR6SzQh28CnieyNGPSo3gMkPnd76sqx2342DZqCLTl57GlYE8tgHpgXIazz_yCWYNisulzk-VlbQ7qrJEkuqV9Nh_q9Jb0iw" class="gallery-item cursor-pointer group text-left rounded-xl md:rounded-lg overflow-hidden bg-light-surface-container-lowest/85 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/25 shadow-lg transition-transform duration-state-change hover:-translate-y-1 flex flex-col">
+          <article tabindex="0" role="button" data-gallery-index="1" data-gallery-category="CONTENT CREATION" data-gallery-title="Short-Form Reels &amp; Visual Storytelling — Content Creation" data-gallery-subtitle="Instagram Reels &amp; Video Pacing" data-gallery-img="https://lh3.googleusercontent.com/aida/ALJJyrBq5kM59pJ4JjkB0D2l7E1Ke_aWg2sTMDuDX6LhdEaDXwSYtiXkxaGSKJYT2Utg_UkiyCNSUtht1CB_XOc8-jrqsKD1FnKB-kDXZMbGbWmkTjSPyJFM0WDjQQp4GUVXt9X4F4pKqrysIY3AjsiM_ePR6SzQh28CnieyNGPSo3gMkPnd76sqx2342DZqCLTl57GlYE8tgHpgXIazz_yCWYNisulzk-VlbQ7qrJEkuqV9Nh_q9Jb0iw" class="gallery-item cursor-pointer group text-left rounded-xl md:rounded-lg overflow-hidden bg-light-surface-container-lowest/85 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/25 shadow-lg transition-transform duration-state-change hover:-translate-y-1 flex flex-col">
             <div class="aspect-[4/3] w-full overflow-hidden">
               <img src="https://lh3.googleusercontent.com/aida/ALJJyrBq5kM59pJ4JjkB0D2l7E1Ke_aWg2sTMDuDX6LhdEaDXwSYtiXkxaGSKJYT2Utg_UkiyCNSUtht1CB_XOc8-jrqsKD1FnKB-kDXZMbGbWmkTjSPyJFM0WDjQQp4GUVXt9X4F4pKqrysIY3AjsiM_ePR6SzQh28CnieyNGPSo3gMkPnd76sqx2342DZqCLTl57GlYE8tgHpgXIazz_yCWYNisulzk-VlbQ7qrJEkuqV9Nh_q9Jb0iw" alt="Video editing showcase" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
             </div>
@@ -628,13 +634,13 @@ globalThis.tailwind.config = {
             </div>
           </article>
 
-          <article tabindex="0" role="button" data-gallery-title="3D Visual Systems — Graphic Design &amp; Canva" data-gallery-subtitle="Canva &amp; Data Visual Design" data-gallery-img="https://lh3.googleusercontent.com/aida/ALJJyrAlRnQ1tj50XuSDrndk8ufm2rk1tDboISK4mvEMo0C3YDvxBEaR6BhpZ6XIplJxRH75qmjfT7AgPfiPbGQC0CjfFOSeCsawbBjHErPNV4xRQIhFBEsntM17eekmYJD-tZuMCnu_B3TJMSs-cWCNVn0bz-XFjpxI-Uu4p3dQ64MiD0MaDTL_x4kfvt19akQVjAdj_sg8qvs5Ea65LWrmt19V9TPDq9K75-az9dug4MvAsXylV_wb8xc" class="gallery-item cursor-pointer group text-left rounded-xl md:rounded-lg overflow-hidden bg-light-surface-container-lowest/85 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/25 shadow-lg transition-transform duration-state-change hover:-translate-y-1 flex flex-col">
+          <article tabindex="0" role="button" data-gallery-index="2" data-gallery-category="GRAPHIC DESIGN" data-gallery-title="Identity &amp; Visual Systems — Graphic Design (Canva)" data-gallery-subtitle="Canva Graphic Design Showcase · Swipe or Tap" data-gallery-img="https://lh3.googleusercontent.com/aida/ALJJyrAlRnQ1tj50XuSDrndk8ufm2rk1tDboISK4mvEMo0C3YDvxBEaR6BhpZ6XIplJxRH75qmjfT7AgPfiPbGQC0CjfFOSeCsawbBjHErPNV4xRQIhFBEsntM17eekmYJD-tZuMCnu_B3TJMSs-cWCNVn0bz-XFjpxI-Uu4p3dQ64MiD0MaDTL_x4kfvt19akQVjAdj_sg8qvs5Ea65LWrmt19V9TPDq9K75-az9dug4MvAsXylV_wb8xc" class="gallery-item cursor-pointer group text-left rounded-xl md:rounded-lg overflow-hidden bg-light-surface-container-lowest/85 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/25 shadow-lg transition-transform duration-state-change hover:-translate-y-1 flex flex-col">
             <div class="aspect-[4/3] w-full overflow-hidden">
               <img src="https://lh3.googleusercontent.com/aida/ALJJyrAlRnQ1tj50XuSDrndk8ufm2rk1tDboISK4mvEMo0C3YDvxBEaR6BhpZ6XIplJxRH75qmjfT7AgPfiPbGQC0CjfFOSeCsawbBjHErPNV4xRQIhFBEsntM17eekmYJD-tZuMCnu_B3TJMSs-cWCNVn0bz-XFjpxI-Uu4p3dQ64MiD0MaDTL_x4kfvt19akQVjAdj_sg8qvs5Ea65LWrmt19V9TPDq9K75-az9dug4MvAsXylV_wb8xc" alt="Graphic design showcase" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
             </div>
             <div class="p-gutter-md flex flex-col gap-gutter-xs">
               <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">GRAPHIC DESIGN</span>
-              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Futuristic Data Sculptures</h3>
+              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Identity &amp; Visual Systems</h3>
             </div>
           </article>
         </div>
@@ -963,6 +969,10 @@ globalThis.tailwind.config = {
             <span id="lightbox-subtitle" class="font-mono text-mono-sm text-light-on-surface-variant dark:text-dark-on-surface-variant"></span>
           </div>
           <div class="flex items-center gap-gutter-sm">
+            <button id="lightbox-grid-toggle" type="button" class="hidden inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-electric-blue/40 text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:border-light-primary dark:hover:border-cyan-accent transition-colors">
+              <span class="material-symbols-outlined text-body-md" aria-hidden="true">grid_view</span>
+              <span>All Photos</span>
+            </button>
             <a id="lightbox-open-tab" href="#" target="_blank" rel="noreferrer" class="hidden inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full border border-light-outline-variant dark:border-electric-blue/40 text-light-on-surface dark:text-dark-on-surface font-label text-label-md hover:border-light-primary dark:hover:border-cyan-accent transition-colors">
               <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_new</span>
               <span class="hidden sm:inline">Open File</span>
@@ -973,10 +983,21 @@ globalThis.tailwind.config = {
           </div>
         </div>
 
-        <!-- Image View (Gallery & Certificate Images) -->
-        <div id="lightbox-image-wrap" class="hidden w-full max-h-[75vh] overflow-hidden rounded-lg bg-dark-surface-container-lowest flex items-center justify-center">
-          <img id="lightbox-img" src="" alt="" class="w-full h-full max-h-[75vh] object-contain">
+        <!-- Image View (Gallery Swipe/Tap & Certificate Images) -->
+        <div id="lightbox-image-wrap" class="hidden relative w-full max-h-[75vh] overflow-hidden rounded-lg bg-dark-surface-container-lowest flex items-center justify-center">
+          <img id="lightbox-img" src="" alt="" class="w-full h-full max-h-[75vh] object-contain select-none">
+
+          <button id="lightbox-prev-btn" type="button" aria-label="Previous photo" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-surface-container/80 text-white border border-white/20 backdrop-blur-md flex items-center justify-center hover:border-cyan-accent transition-colors">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>
+          </button>
+          <button id="lightbox-next-btn" type="button" aria-label="Next photo" class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-surface-container/80 text-white border border-white/20 backdrop-blur-md flex items-center justify-center hover:border-cyan-accent transition-colors">
+            <span class="material-symbols-outlined" aria-hidden="true">chevron_right</span>
+          </button>
+          <span id="lightbox-counter" class="hidden absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-dark-surface-container/85 text-white border border-white/15 backdrop-blur-md font-mono text-mono-sm"></span>
         </div>
+
+        <!-- All-Photos Pop-Up Grid View -->
+        <div id="lightbox-all-grid" class="hidden grid grid-cols-2 sm:grid-cols-3 gap-gutter-md max-h-[70vh] overflow-y-auto p-1"></div>
 
         <!-- PDF Document View (Certificate & LOR PDFs) -->
         <div id="lightbox-pdf-wrap" class="hidden w-full h-[72vh] overflow-hidden rounded-lg border border-light-outline-variant/40 dark:border-dark-outline-variant/40 bg-white">
