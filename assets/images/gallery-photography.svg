@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="skyPhoto" x1="0" y1="0" x2="1200" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B162C" />
+      <stop offset="48%" stop-color="#1E3A5F" />
+      <stop offset="82%" stop-color="#EA580C" />
+      <stop offset="100%" stop-color="#FBBF24" />
+    </linearGradient>
+    <linearGradient id="bldgLeft" x1="120" y1="180" x2="480" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#111C33" />
+      <stop offset="100%" stop-color="#050914" />
+    </linearGradient>
+    <linearGradient id="bldgRight" x1="720" y1="120" x2="1080" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#172542" />
+      <stop offset="100%" stop-color="#060B17" />
+    </linearGradient>
+    <radialGradient id="sunBurst" cx="620" cy="540" r="320" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FEF3C7" stop-opacity="0.95" />
+      <stop offset="40%" stop-color="#F59E0B" stop-opacity="0.55" />
+      <stop offset="100%" stop-color="#EA580C" stop-opacity="0" />
+    </radialGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#skyPhoto)" />
+  <circle cx="620" cy="540" r="320" fill="url(#sunBurst)" />
+  <!-- Distant skyline -->
+  <path d="M0 640H140V430H240V580H360V360H480V600H620V460H740V590H880V390H1020V560H1200V900H0Z" fill="#0C172B" opacity="0.72" />
+  <!-- Left geometric tower -->
+  <polygon points="80,900 80,170 430,270 430,900" fill="url(#bldgLeft)" />
+  <polygon points="430,270 475,295 475,900 430,900" fill="#F59E0B" opacity="0.28" />
+  <!-- Right geometric tower -->
+  <polygon points="730,900 730,210 1120,105 1120,900" fill="url(#bldgRight)" />
+  <polygon points="695,235 730,210 730,900 695,900" fill="#38BDF8" opacity="0.22" />
+  <!-- Architectural window grid lines -->
+  <g stroke="#FBBF24" stroke-opacity="0.25" stroke-width="2">
+    <line x1="120" y1="260" x2="400" y2="335" />
+    <line x1="120" y1="340" x2="400" y2="415" />
+    <line x1="120" y1="420" x2="400" y2="495" />
+    <line x1="120" y1="500" x2="400" y2="575" />
+    <line x1="120" y1="580" x2="400" y2="655" />
+    <line x1="760" y1="280" x2="1080" y2="195" />
+    <line x1="760" y1="360" x2="1080" y2="275" />
+    <line x1="760" y1="440" x2="1080" y2="355" />
+    <line x1="760" y1="520" x2="1080" y2="435" />
+  </g>
+  <!-- Viewfinder focus reticles -->
+  <g stroke="#FFFFFF" stroke-opacity="0.55" stroke-width="2.5">
+    <path d="M70 110V70H110M1090 70H1130V110M70 790V830H110M1090 830H1130V790" />
+    <circle cx="620" cy="540" r="54" stroke-dasharray="6 8" />
+  </g>
+  <text x="80" y="855" fill="#F8FAFC" fill-opacity="0.82" font-family="monospace" font-size="22" letter-spacing="4">URBAN GEOMETRY &amp; GOLDEN HOUR · PHOTOGRAPHY</text>
+</svg>

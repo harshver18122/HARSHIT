@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="alpineSky" x1="0" y1="0" x2="1200" y2="700" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0A1931" />
+      <stop offset="48%" stop-color="#1E4E8C" />
+      <stop offset="85%" stop-color="#7DD3FC" />
+      <stop offset="100%" stop-color="#FDE68A" />
+    </linearGradient>
+    <radialGradient id="sunriseOrb" cx="840" cy="390" r="280" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFBEB" />
+      <stop offset="30%" stop-color="#FCD34D" stop-opacity="0.82" />
+      <stop offset="70%" stop-color="#FB923C" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ridgeFar" x1="0" y1="320" x2="0" y2="720" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#93C5FD" />
+      <stop offset="100%" stop-color="#3B82F6" />
+    </linearGradient>
+    <linearGradient id="ridgeMid" x1="0" y1="420" x2="0" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8" />
+      <stop offset="100%" stop-color="#1E3A8A" />
+    </linearGradient>
+    <linearGradient id="ridgeNear" x1="0" y1="540" x2="0" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0F172A" />
+      <stop offset="100%" stop-color="#030712" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#alpineSky)" />
+  <circle cx="840" cy="390" r="280" fill="url(#sunriseOrb)" />
+  <!-- Snow-capped main peak -->
+  <polygon points="0,720 180,460 350,560 560,240 780,530 980,350 1200,590 1200,900 0,900" fill="url(#ridgeFar)" />
+  <!-- Sunlit snow facets -->
+  <polygon points="560,240 465,375 535,390 560,240" fill="#FFFFFF" fill-opacity="0.95" />
+  <polygon points="560,240 645,355 585,370 560,240" fill="#E0F2FE" fill-opacity="0.85" />
+  <polygon points="980,350 910,435 965,445 980,350" fill="#FFFFFF" fill-opacity="0.9" />
+  <!-- Misty blue ridge layer 2 -->
+  <polygon points="0,760 220,520 430,640 680,455 910,615 1110,490 1200,570 1200,900 0,900" fill="url(#ridgeMid)" opacity="0.88" />
+  <!-- Valley mist glow -->
+  <ellipse cx="600" cy="675" rx="680" ry="65" fill="#E0F2FE" fill-opacity="0.28" />
+  <!-- Foreground dark ridge -->
+  <polygon points="0,810 290,625 560,745 830,610 1200,760 1200,900 0,900" fill="url(#ridgeNear)" />
+  <!-- Identity Poster Typography Overlay (Canva Style) -->
+  <text x="86" y="132" fill="#E0F2FE" font-family="sans-serif" font-weight="700" font-size="68" letter-spacing="8">IDENTITY</text>
+  <text x="90" y="176" fill="#7DD3FC" font-family="monospace" font-size="22" letter-spacing="4">CANVA GRAPHIC DESIGN · VISUAL SYSTEMS</text>
+  <rect x="90" y="198" width="140" height="4" rx="2" fill="#FCD34D" />
+</svg>

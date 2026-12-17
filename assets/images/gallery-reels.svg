@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" fill="none">
+  <defs>
+    <linearGradient id="reelsBg" x1="0" y1="0" x2="1200" y2="900" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#050914" />
+      <stop offset="55%" stop-color="#0F1C36" />
+      <stop offset="100%" stop-color="#082F49" />
+    </linearGradient>
+    <linearGradient id="cinemaScreen" x1="160" y1="110" x2="1040" y2="590" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#1D4ED8" stop-opacity="0.45" />
+      <stop offset="50%" stop-color="#06B6D4" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.38" />
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="900" fill="url(#reelsBg)" />
+  <!-- Cinema Preview Monitor -->
+  <rect x="130" y="85" width="940" height="500" rx="22" fill="#081020" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="2" />
+  <rect x="158" y="113" width="884" height="444" rx="14" fill="url(#cinemaScreen)" />
+  <!-- Play Ring -->
+  <circle cx="600" cy="335" r="68" fill="#06B6D4" fill-opacity="0.18" stroke="#22D3EE" stroke-width="2.5" />
+  <polygon points="584,302 584,368 638,335" fill="#F8FAFC" />
+  <!-- Color Grading Wheels -->
+  <circle cx="245" cy="195" r="42" stroke="#38BDF8" stroke-opacity="0.7" stroke-width="2" fill="#050914" fill-opacity="0.45" />
+  <circle cx="245" cy="195" r="14" fill="#38BDF8" fill-opacity="0.7" />
+  <circle cx="955" cy="195" r="42" stroke="#F59E0B" stroke-opacity="0.7" stroke-width="2" fill="#050914" fill-opacity="0.45" />
+  <circle cx="955" cy="195" r="14" fill="#F59E0B" fill-opacity="0.7" />
+  <!-- Editing Timeline Tracks -->
+  <rect x="130" y="618" width="940" height="205" rx="18" fill="#0A1326" stroke="#3B82F6" stroke-opacity="0.35" stroke-width="1.5" />
+  <!-- Track 1: Video Clips -->
+  <rect x="160" y="646" width="240" height="42" rx="8" fill="#2563EB" fill-opacity="0.78" />
+  <rect x="412" y="646" width="310" height="42" rx="8" fill="#06B6D4" fill-opacity="0.78" />
+  <rect x="734" y="646" width="306" height="42" rx="8" fill="#3B82F6" fill-opacity="0.65" />
+  <!-- Track 2: B-Roll & Captions -->
+  <rect x="210" y="702" width="190" height="36" rx="8" fill="#F59E0B" fill-opacity="0.75" />
+  <rect x="450" y="702" width="260" height="36" rx="8" fill="#FBBF24" fill-opacity="0.65" />
+  <rect x="760" y="702" width="220" height="36" rx="8" fill="#F59E0B" fill-opacity="0.75" />
+  <!-- Track 3: Audio Waveform -->
+  <path d="M160 778 Q195 752 230 778 T300 778 T370 778 T440 778 T510 778 T580 778 T650 778 T720 778 T790 778 T860 778 T930 778 T1040 778" stroke="#22D3EE" stroke-width="3" fill="none" />
+  <!-- Playhead -->
+  <line x1="540" y1="608" x2="540" y2="823" stroke="#F8FAFC" stroke-width="2.5" />
+  <polygon points="530,602 550,602 540,618" fill="#22D3EE" />
+  <text x="158" y="862" fill="#94A3B8" font-family="monospace" font-size="20" letter-spacing="3">SHORT-FORM REELS · CAPCUT &amp; PREMIERE PRO · @HARSHITT._V</text>
+</svg>
