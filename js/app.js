@@ -187,7 +187,7 @@
     });
   }
 
-  // 4. Lightbox for Gallery (All-Photos Pop-Up Grid + Swipe/Tap) & Certificates
+  // 4. Lightbox & My Creativity Expandable Showcase (Photography, Videos, Graphic Design)
   function initLightbox() {
     const lightbox = document.getElementById('media-lightbox');
     const titleEl = document.getElementById('lightbox-title');
@@ -209,19 +209,183 @@
     const certSkillsEl = document.getElementById('lightbox-cert-skills');
     const closeBtn = document.getElementById('close-lightbox');
 
+    const categoryCards = Array.from(document.querySelectorAll('.creativity-category-card'));
+    const expandedPanel = document.getElementById('creativity-expanded-panel');
+    const expandedGrid = document.getElementById('creativity-expanded-grid');
+    const panelKicker = document.getElementById('creativity-panel-kicker');
+    const panelTitle = document.getElementById('creativity-panel-title');
+    const panelPopupBtn = document.getElementById('creativity-panel-popup-btn');
+    const panelCloseBtn = document.getElementById('creativity-panel-close-btn');
+
     if (!lightbox) return;
 
-    const galleryItems = Array.from(document.querySelectorAll('.gallery-item')).map((el, idx) => ({
-      index: idx,
-      category: el.dataset.galleryCategory || 'GALLERY',
-      title: el.dataset.galleryTitle || 'Gallery Item',
-      subtitle: el.dataset.gallerySubtitle || 'Creative Portfolio',
-      src: el.dataset.galleryImg || '',
-    }));
+    const CREATIVITY_META = {
+      photography: { kicker: 'PHOTOGRAPHY', label: 'Photography' },
+      videos: { kicker: 'VIDEOS', label: 'Videos' },
+      'graphic-design': { kicker: 'GRAPHIC DESIGN', label: 'Graphic Design' },
+    };
 
+    const CREATIVITY_ITEMS = [
+      {
+        group: 'photography',
+        category: 'PHOTOGRAPHY',
+        title: 'Urban Geometry & Light — Photography',
+        shortTitle: 'Urban Geometry & Light',
+        subtitle: 'Visual Composition & Photography',
+        src: 'assets/images/gallery-photography.svg',
+        aspect: 'landscape',
+      },
+      {
+        group: 'videos',
+        category: 'VIDEOS',
+        title: 'Short-Form Reels & Pacing — Videos',
+        shortTitle: 'Short-Form Reels & Pacing',
+        subtitle: 'Instagram Reels & Video Pacing',
+        src: 'assets/images/gallery-reels.svg',
+        aspect: 'landscape',
+      },
+      {
+        group: 'graphic-design',
+        category: 'GRAPHIC DESIGN',
+        title: 'The House That Holds The Sky — Graphic Design',
+        shortTitle: 'The House That Holds The Sky',
+        subtitle: 'Home is where the universe begins',
+        src: 'assets/images/graphic-house-sky.jpg',
+        aspect: 'portrait',
+      },
+      {
+        group: 'graphic-design',
+        category: 'GRAPHIC DESIGN',
+        title: 'Marvels of the Mountains — Graphic Design',
+        shortTitle: 'Marvels of the Mountains',
+        subtitle: 'Where earth touches the sky',
+        src: 'assets/images/graphic-mountains.jpg',
+        aspect: 'portrait',
+      },
+      {
+        group: 'graphic-design',
+        category: 'GRAPHIC DESIGN',
+        title: 'Into the Deep Green — Graphic Design',
+        shortTitle: 'Into the Deep Green',
+        subtitle: "The world's living lungs",
+        src: 'assets/images/graphic-deep-green.jpg',
+        aspect: 'portrait',
+      },
+      {
+        group: 'graphic-design',
+        category: 'GRAPHIC DESIGN',
+        title: 'Under the Northern Lights — Graphic Design',
+        shortTitle: 'Under the Northern Lights',
+        subtitle: "Nature's greatest light show",
+        src: 'assets/images/graphic-northern-lights.jpg',
+        aspect: 'portrait',
+      },
+      {
+        group: 'graphic-design',
+        category: 'GRAPHIC DESIGN',
+        title: 'Identity & Visual Systems — Graphic Design (Canva)',
+        shortTitle: 'Identity & Visual Systems',
+        subtitle: 'Canva Graphic Design Showcase',
+        src: 'assets/images/gallery-graphic-design.svg',
+        aspect: 'landscape',
+      },
+    ];
+
+    let activeCategoryKey = null;
+    let activeLightboxItems = CREATIVITY_ITEMS;
     let galleryMode = false;
     let galleryGridVisible = false;
     let currentGalleryIndex = 0;
+
+    function getCategoryItems(groupKey) {
+      if (!groupKey || groupKey === 'all') return CREATIVITY_ITEMS;
+      return CREATIVITY_ITEMS.filter((item) => item.group === groupKey);
+    }
+
+    function createPhotoCard(item, idx, itemsList, isCompactModal) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className =
+        'creativity-item-card group text-left rounded-lg overflow-hidden border border-light-outline-variant/60 dark:border-electric-blue/30 bg-light-surface-container-low dark:bg-dark-surface-container-low hover:border-cyan-accent transition-all flex flex-col';
+
+      const mediaBox = document.createElement('div');
+      mediaBox.className =
+        item.aspect === 'portrait'
+          ? 'aspect-[3/4] w-full overflow-hidden bg-dark-surface-container-lowest'
+          : 'aspect-[4/3] w-full overflow-hidden bg-dark-surface-container-lowest';
+
+      const img = document.createElement('img');
+      img.src = item.src;
+      img.alt = item.title;
+      img.className =
+        'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300';
+      mediaBox.appendChild(img);
+
+      const metaBox = document.createElement('div');
+      metaBox.className = isCompactModal ? 'p-2.5 flex flex-col gap-0.5' : 'p-gutter-sm md:p-gutter-md flex flex-col gap-0.5';
+
+      const catEl = document.createElement('span');
+      catEl.className = 'font-mono text-[11px] text-light-secondary dark:text-cyan-accent';
+      catEl.textContent = item.category;
+
+      const titleNode = document.createElement('span');
+      titleNode.className =
+        'font-title text-xs md:text-body-md text-light-on-surface dark:text-dark-on-surface line-clamp-1';
+      titleNode.textContent = item.shortTitle || item.title;
+
+      metaBox.appendChild(catEl);
+      metaBox.appendChild(titleNode);
+      btn.appendChild(mediaBox);
+      btn.appendChild(metaBox);
+
+      btn.addEventListener('click', () => openGalleryItem(idx, itemsList));
+      return btn;
+    }
+
+    function setExpandedCategory(groupKey) {
+      if (!expandedPanel || !expandedGrid) return;
+
+      if (!groupKey || activeCategoryKey === groupKey) {
+        activeCategoryKey = null;
+        expandedPanel.classList.add('hidden');
+        expandedPanel.classList.remove('flex', 'is-creativity-open');
+        categoryCards.forEach((card) => {
+          card.classList.remove('is-creativity-active');
+          card.setAttribute('aria-expanded', 'false');
+        });
+        return;
+      }
+
+      const items = getCategoryItems(groupKey);
+      const meta = CREATIVITY_META[groupKey] || { kicker: 'SHOWCASE', label: 'My Creativity' };
+      activeCategoryKey = groupKey;
+
+      categoryCards.forEach((card) => {
+        const isSelected = card.dataset.creativityTrigger === groupKey;
+        card.classList.toggle('is-creativity-active', isSelected);
+        card.setAttribute('aria-expanded', isSelected ? 'true' : 'false');
+      });
+
+      if (panelKicker) {
+        panelKicker.textContent = `${meta.kicker} · ${items.length} ${items.length === 1 ? 'ITEM' : 'ITEMS'}`;
+      }
+      if (panelTitle) {
+        panelTitle.textContent = `${meta.label} Showcase`;
+      }
+
+      expandedGrid.innerHTML = '';
+      items.forEach((item, idx) => {
+        expandedGrid.appendChild(createPhotoCard(item, idx, items, false));
+      });
+
+      expandedPanel.classList.remove('hidden');
+      expandedPanel.classList.remove('is-creativity-open');
+      expandedPanel.classList.add('flex');
+      void expandedPanel.offsetWidth;
+      expandedPanel.classList.add('is-creativity-open');
+
+      expandedPanel.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
 
     function setGalleryControlsVisible(show) {
       if (prevBtn) prevBtn.classList.toggle('hidden', !show);
@@ -237,25 +401,12 @@
       if (label) label.textContent = galleryGridVisible ? 'Swipe View' : 'All Photos';
     }
 
-    function renderAllGrid() {
+    function renderAllGrid(itemsList) {
       if (!allGridEl) return;
+      const list = itemsList && itemsList.length ? itemsList : CREATIVITY_ITEMS;
       allGridEl.innerHTML = '';
-      galleryItems.forEach((item, idx) => {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className =
-          'group text-left rounded-lg overflow-hidden border border-light-outline-variant/60 dark:border-electric-blue/30 bg-light-surface-container-low dark:bg-dark-surface-container-low hover:border-cyan-accent transition-all flex flex-col';
-        btn.innerHTML = `
-          <div class="aspect-[4/3] w-full overflow-hidden">
-            <img src="${item.src}" alt="${item.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300">
-          </div>
-          <div class="p-2.5 flex flex-col gap-0.5">
-            <span class="font-mono text-[11px] text-light-secondary dark:text-cyan-accent">${item.category}</span>
-            <span class="font-title text-xs text-light-on-surface dark:text-dark-on-surface line-clamp-1">${item.title}</span>
-          </div>
-        `;
-        btn.addEventListener('click', () => openGalleryItem(idx));
-        allGridEl.appendChild(btn);
+      list.forEach((item, idx) => {
+        allGridEl.appendChild(createPhotoCard(item, idx, list, true));
       });
     }
 
@@ -271,15 +422,23 @@
       setGalleryControlsVisible(false);
     }
 
-    function openGalleryItem(index) {
-      if (!galleryItems.length) return;
+    function openGalleryItem(index, customList) {
+      if (customList && customList.length) {
+        activeLightboxItems = customList;
+      }
+      if (!activeLightboxItems.length) return;
       galleryMode = true;
       galleryGridVisible = false;
-      currentGalleryIndex = (index + galleryItems.length) % galleryItems.length;
-      const item = galleryItems[currentGalleryIndex];
+      currentGalleryIndex = (index + activeLightboxItems.length) % activeLightboxItems.length;
+      const item = activeLightboxItems[currentGalleryIndex];
 
       if (titleEl) titleEl.textContent = item.title;
-      if (subtitleEl) subtitleEl.textContent = `${item.subtitle} · Swipe or tap to view`;
+      if (subtitleEl) {
+        subtitleEl.textContent =
+          activeLightboxItems.length > 1
+            ? `${item.subtitle} · Swipe or tap to view`
+            : item.subtitle;
+      }
       if (certWrap) certWrap.classList.add('hidden');
       if (pdfWrap) pdfWrap.classList.add('hidden');
       if (allGridEl) allGridEl.classList.add('hidden');
@@ -294,21 +453,30 @@
         gridToggleBtn.classList.remove('hidden');
         updateGridToggleLabel();
       }
-      setGalleryControlsVisible(galleryItems.length > 1);
+      setGalleryControlsVisible(activeLightboxItems.length > 1);
       if (counterEl) {
-        counterEl.textContent = `${currentGalleryIndex + 1} / ${galleryItems.length}`;
+        counterEl.textContent = `${currentGalleryIndex + 1} / ${activeLightboxItems.length}`;
       }
       lightbox.classList.remove('hidden');
     }
 
-    function openAllPhotosGrid() {
-      if (!galleryItems.length) return;
+    function openAllPhotosGrid(groupKey) {
+      const list = getCategoryItems(groupKey);
+      if (!list.length) return;
+      activeLightboxItems = list;
       galleryMode = true;
       galleryGridVisible = true;
-      renderAllGrid();
+      renderAllGrid(list);
 
-      if (titleEl) titleEl.textContent = 'Creative Studio — All Showcase Photos';
-      if (subtitleEl) subtitleEl.textContent = `${galleryItems.length} items · Tap any item to swipe or view full screen`;
+      const meta = groupKey && groupKey !== 'all' ? CREATIVITY_META[groupKey] : null;
+      if (titleEl) {
+        titleEl.textContent = meta
+          ? `${meta.label} — All Photos`
+          : 'My Creativity — All Showcase Photos';
+      }
+      if (subtitleEl) {
+        subtitleEl.textContent = `${list.length} ${list.length === 1 ? 'item' : 'items'} · Tap any item to swipe or view full screen`;
+      }
       if (certWrap) certWrap.classList.add('hidden');
       if (pdfWrap) pdfWrap.classList.add('hidden');
       if (imageWrap) imageWrap.classList.add('hidden');
@@ -323,7 +491,7 @@
     }
 
     function stepGallery(delta) {
-      if (!galleryMode || galleryGridVisible || galleryItems.length < 2) return;
+      if (!galleryMode || galleryGridVisible || activeLightboxItems.length < 2) return;
       openGalleryItem(currentGalleryIndex + delta);
     }
 
@@ -331,7 +499,7 @@
       galleryMode = false;
       galleryGridVisible = false;
       if (titleEl) titleEl.textContent = title || 'Preview';
-      if (subtitleEl) subtitleEl.textContent = subtitle || 'Creative Portfolio';
+      if (subtitleEl) subtitleEl.textContent = subtitle || 'My Creativity';
       if (certWrap) certWrap.classList.add('hidden');
       if (pdfWrap) pdfWrap.classList.add('hidden');
       if (allGridEl) allGridEl.classList.add('hidden');
@@ -407,19 +575,24 @@
       });
     });
 
-    document.querySelectorAll('.gallery-item').forEach((card, idx) => {
-      const trigger = () => openGalleryItem(idx);
-      card.addEventListener('click', trigger);
-      card.addEventListener('keydown', (e) => {
-        if (e.key === 'Enter' || e.key === ' ') {
-          e.preventDefault();
-          trigger();
-        }
+    categoryCards.forEach((card) => {
+      card.addEventListener('click', () => {
+        setExpandedCategory(card.dataset.creativityTrigger);
       });
     });
 
+    if (panelCloseBtn) {
+      panelCloseBtn.addEventListener('click', () => setExpandedCategory(null));
+    }
+
+    if (panelPopupBtn) {
+      panelPopupBtn.addEventListener('click', () => {
+        openAllPhotosGrid(activeCategoryKey || 'all');
+      });
+    }
+
     if (openAllGalleryBtn) {
-      openAllGalleryBtn.addEventListener('click', openAllPhotosGrid);
+      openAllGalleryBtn.addEventListener('click', () => openAllPhotosGrid('all'));
     }
 
     if (gridToggleBtn) {
@@ -428,7 +601,12 @@
         if (galleryGridVisible) {
           openGalleryItem(currentGalleryIndex);
         } else {
-          openAllPhotosGrid();
+          renderAllGrid(activeLightboxItems);
+          galleryGridVisible = true;
+          if (imageWrap) imageWrap.classList.add('hidden');
+          if (allGridEl) allGridEl.classList.remove('hidden');
+          setGalleryControlsVisible(false);
+          updateGridToggleLabel();
         }
       });
     }

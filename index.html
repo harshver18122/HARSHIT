@@ -252,7 +252,7 @@ globalThis.tailwind.config = {
           <a href="#achievements" class="nav-link whitespace-nowrap font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">Experience</a>
           <a href="#projects" class="nav-link whitespace-nowrap font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">Projects</a>
           <a href="#certifications" class="nav-link whitespace-nowrap font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">Certifications</a>
-          <a href="#gallery" class="nav-link whitespace-nowrap font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">Gallery</a>
+          <a href="#gallery" class="nav-link whitespace-nowrap font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">My Creativity</a>
           <a href="#resume" class="nav-link whitespace-nowrap font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">Resume</a>
           <a href="#plans" class="nav-link whitespace-nowrap font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">My Plans</a>
           <a href="#contact" class="nav-link whitespace-nowrap font-label text-label-lg text-light-on-surface dark:text-dark-on-surface-variant hover:text-light-primary dark:hover:text-cyan-accent transition-colors duration-state-change">Contact</a>
@@ -277,7 +277,7 @@ globalThis.tailwind.config = {
         <a href="#achievements" class="mobile-drawer-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-gutter-xs px-gutter-sm rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">Experience &amp; Milestones</a>
         <a href="#projects" class="mobile-drawer-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-gutter-xs px-gutter-sm rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">Projects</a>
         <a href="#certifications" class="mobile-drawer-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-gutter-xs px-gutter-sm rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">Certifications</a>
-        <a href="#gallery" class="mobile-drawer-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-gutter-xs px-gutter-sm rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">Gallery</a>
+        <a href="#gallery" class="mobile-drawer-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-gutter-xs px-gutter-sm rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">My Creativity</a>
         <a href="#resume" class="mobile-drawer-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-gutter-xs px-gutter-sm rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">Resume</a>
         <a href="#plans" class="mobile-drawer-link font-label text-label-lg text-light-on-surface dark:text-dark-on-surface py-gutter-xs px-gutter-sm rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">My Plans</a>
         <a href="#contact" class="mobile-drawer-link font-label text-label-lg text-light-primary dark:text-cyan-accent py-gutter-xs px-gutter-sm rounded hover:bg-light-surface-container-low dark:hover:bg-dark-surface-container-low">Contact</a>
@@ -597,15 +597,15 @@ globalThis.tailwind.config = {
         </div>
       </section>
 
-      <!-- 05 / GALLERY -->
+      <!-- 05 / MY CREATIVITY -->
       <section id="gallery" class="max-w-[1200px] w-full mx-auto px-gutter-md md:px-gutter-xl py-gutter-md md:py-gutter-xl flex flex-col gap-gutter-lg md:gap-gutter-xl">
         <div class="flex flex-wrap items-end justify-between gap-gutter-md">
           <div class="flex flex-col gap-gutter-xs">
-            <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">05 / CREATIVE STUDIO</span>
-            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">Gallery</h2>
+            <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">05 / MY CREATIVITY</span>
+            <h2 class="font-headline text-headline-lg-mobile md:text-headline-lg text-light-on-surface dark:text-dark-on-surface">My Creativity</h2>
           </div>
           <div class="flex flex-wrap items-center gap-gutter-md">
-            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Photography · Reels · Graphic Design (Canva)</p>
+            <p class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Photography · Videos · Graphic Design</p>
             <button id="open-gallery-all-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container/10 dark:bg-electric-blue/20 text-light-primary dark:text-cyan-accent border border-light-primary/30 dark:border-electric-blue/40 font-label text-label-md hover:bg-light-primary-container hover:text-light-on-primary transition-colors">
               <span class="material-symbols-outlined text-body-md" aria-hidden="true">grid_view</span>
               <span>View All Photos</span>
@@ -613,85 +613,70 @@ globalThis.tailwind.config = {
           </div>
         </div>
 
+        <!-- Three Interactive Category Sections (Touch/Click to Pop Up Items Below) -->
         <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter-md md:gap-gutter-lg items-stretch">
-          <article tabindex="0" role="button" data-gallery-index="0" data-gallery-category="PHOTOGRAPHY" data-gallery-title="Urban Geometry &amp; Light — Photography" data-gallery-subtitle="Visual Composition &amp; Photography" data-gallery-img="assets/images/gallery-photography.svg" class="gallery-item cursor-pointer group text-left rounded-xl md:rounded-lg overflow-hidden bg-light-surface-container-lowest/85 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/25 shadow-lg transition-transform duration-state-change hover:-translate-y-1 flex flex-col">
+          <button type="button" data-creativity-trigger="photography" aria-expanded="false" class="creativity-category-card cursor-pointer group text-left rounded-xl md:rounded-lg overflow-hidden bg-light-surface-container-lowest/85 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/25 shadow-lg transition-all duration-state-change hover:-translate-y-1 flex flex-col">
             <div class="aspect-[4/3] w-full overflow-hidden">
-              <img src="assets/images/gallery-photography.svg" alt="Photography showcase" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <img src="assets/images/gallery-photography.svg" alt="Photography section preview" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
             </div>
-            <div class="p-gutter-md flex flex-col gap-gutter-xs">
-              <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">PHOTOGRAPHY</span>
-              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Urban Geometry &amp; Light</h3>
+            <div class="p-gutter-md flex items-center justify-between gap-gutter-sm w-full">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">PHOTOGRAPHY</span>
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Photography</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tap to open photos below</span>
+              </div>
+              <span class="creativity-chevron material-symbols-outlined text-title-lg text-light-secondary dark:text-cyan-accent transition-transform duration-200" aria-hidden="true">expand_more</span>
             </div>
-          </article>
+          </button>
 
-          <article tabindex="0" role="button" data-gallery-index="1" data-gallery-category="CONTENT CREATION" data-gallery-title="Short-Form Reels &amp; Visual Storytelling — Content Creation" data-gallery-subtitle="Instagram Reels &amp; Video Pacing" data-gallery-img="assets/images/gallery-reels.svg" class="gallery-item cursor-pointer group text-left rounded-xl md:rounded-lg overflow-hidden bg-light-surface-container-lowest/85 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/25 shadow-lg transition-transform duration-state-change hover:-translate-y-1 flex flex-col">
+          <button type="button" data-creativity-trigger="videos" aria-expanded="false" class="creativity-category-card cursor-pointer group text-left rounded-xl md:rounded-lg overflow-hidden bg-light-surface-container-lowest/85 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/25 shadow-lg transition-all duration-state-change hover:-translate-y-1 flex flex-col">
             <div class="aspect-[4/3] w-full overflow-hidden">
-              <img src="assets/images/gallery-reels.svg" alt="Video editing showcase" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <img src="assets/images/gallery-reels.svg" alt="Videos section preview" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
             </div>
-            <div class="p-gutter-md flex flex-col gap-gutter-xs">
-              <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">CONTENT CREATION</span>
-              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Short-Form Reels &amp; Pacing</h3>
+            <div class="p-gutter-md flex items-center justify-between gap-gutter-sm w-full">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">VIDEOS</span>
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Videos</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tap to open videos below</span>
+              </div>
+              <span class="creativity-chevron material-symbols-outlined text-title-lg text-light-secondary dark:text-cyan-accent transition-transform duration-200" aria-hidden="true">expand_more</span>
             </div>
-          </article>
+          </button>
 
-          <article tabindex="0" role="button" data-gallery-index="2" data-gallery-category="GRAPHIC DESIGN" data-gallery-title="Identity &amp; Visual Systems — Graphic Design (Canva)" data-gallery-subtitle="Canva Graphic Design Showcase" data-gallery-img="assets/images/gallery-graphic-design.svg" class="gallery-item cursor-pointer group text-left rounded-xl md:rounded-lg overflow-hidden bg-light-surface-container-lowest/85 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/25 shadow-lg transition-transform duration-state-change hover:-translate-y-1 flex flex-col">
+          <button type="button" data-creativity-trigger="graphic-design" aria-expanded="false" class="creativity-category-card cursor-pointer group text-left rounded-xl md:rounded-lg overflow-hidden bg-light-surface-container-lowest/85 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/25 shadow-lg transition-all duration-state-change hover:-translate-y-1 flex flex-col">
             <div class="aspect-[4/3] w-full overflow-hidden">
-              <img src="assets/images/gallery-graphic-design.svg" alt="Graphic design showcase" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+              <img src="assets/images/graphic-house-sky.jpg" alt="Graphic Design section preview" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
             </div>
-            <div class="p-gutter-md flex flex-col gap-gutter-xs">
-              <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">GRAPHIC DESIGN</span>
-              <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Identity &amp; Visual Systems</h3>
+            <div class="p-gutter-md flex items-center justify-between gap-gutter-sm w-full">
+              <div class="flex flex-col gap-gutter-xs">
+                <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">GRAPHIC DESIGN</span>
+                <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Graphic Design</h3>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tap to open 5 designs below</span>
+              </div>
+              <span class="creativity-chevron material-symbols-outlined text-title-lg text-light-secondary dark:text-cyan-accent transition-transform duration-200" aria-hidden="true">expand_more</span>
             </div>
-          </article>
+          </button>
         </div>
 
-        <!-- Graphic Design Poster Collection -->
-        <div class="flex flex-col gap-gutter-md pt-gutter-sm">
-          <div class="flex flex-wrap items-center justify-between gap-gutter-sm">
-            <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">GRAPHIC DESIGN IMAGES · POSTER SERIES</span>
-            <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tap any poster to open, swipe, or view all</span>
+        <!-- Expandable Below-Section Drawer (Pops Up Photos for Selected Category) -->
+        <div id="creativity-expanded-panel" class="hidden flex-col gap-gutter-md p-gutter-md md:p-gutter-lg rounded-xl bg-light-surface-container-lowest/90 dark:bg-dark-surface-container/80 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/30 shadow-xl">
+          <div class="flex flex-wrap items-center justify-between gap-gutter-sm pb-gutter-sm border-b border-light-outline-variant/40 dark:border-dark-outline-variant/40">
+            <div class="flex flex-col gap-gutter-xs">
+              <span id="creativity-panel-kicker" class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">CATEGORY</span>
+              <h3 id="creativity-panel-title" class="font-headline text-title-lg md:text-headline-md text-light-on-surface dark:text-dark-on-surface">Showcase</h3>
+            </div>
+            <div class="flex items-center gap-gutter-sm">
+              <button id="creativity-panel-popup-btn" type="button" class="inline-flex items-center gap-gutter-xs px-gutter-md py-gutter-xs rounded-full bg-light-primary-container/10 dark:bg-electric-blue/20 text-light-primary dark:text-cyan-accent border border-light-primary/30 dark:border-electric-blue/40 font-label text-label-md hover:bg-light-primary-container hover:text-light-on-primary transition-colors">
+                <span class="material-symbols-outlined text-body-md" aria-hidden="true">open_in_full</span>
+                <span>Pop-Up Grid</span>
+              </button>
+              <button id="creativity-panel-close-btn" type="button" aria-label="Close category showcase" class="w-9 h-9 rounded-full bg-light-surface-container-low dark:bg-dark-surface-container-low text-light-on-surface dark:text-dark-on-surface flex items-center justify-center border border-light-outline-variant/60 dark:border-electric-blue/30 hover:border-cyan-accent transition-colors">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">close</span>
+              </button>
+            </div>
           </div>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md items-stretch">
-            <article tabindex="0" role="button" data-gallery-index="3" data-gallery-category="GRAPHIC DESIGN" data-gallery-title="The House That Holds The Sky — Graphic Design" data-gallery-subtitle="Home is where the universe begins" data-gallery-img="assets/images/graphic-house-sky.jpg" class="gallery-item cursor-pointer group text-left rounded-xl md:rounded-lg overflow-hidden bg-light-surface-container-lowest/85 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/25 shadow-lg transition-transform duration-state-change hover:-translate-y-1 flex flex-col">
-              <div class="aspect-[3/4] w-full overflow-hidden bg-dark-surface-container-lowest">
-                <img src="assets/images/graphic-house-sky.jpg" alt="The House That Holds The Sky poster design" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
-              </div>
-              <div class="p-gutter-sm md:p-gutter-md flex flex-col gap-gutter-xs">
-                <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">GRAPHIC DESIGN</span>
-                <h3 class="font-title text-body-md md:text-title-md text-light-on-surface dark:text-dark-on-surface">The House That Holds The Sky</h3>
-              </div>
-            </article>
 
-            <article tabindex="0" role="button" data-gallery-index="4" data-gallery-category="GRAPHIC DESIGN" data-gallery-title="Marvels of the Mountains — Graphic Design" data-gallery-subtitle="Where earth touches the sky" data-gallery-img="assets/images/graphic-mountains.jpg" class="gallery-item cursor-pointer group text-left rounded-xl md:rounded-lg overflow-hidden bg-light-surface-container-lowest/85 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/25 shadow-lg transition-transform duration-state-change hover:-translate-y-1 flex flex-col">
-              <div class="aspect-[3/4] w-full overflow-hidden bg-dark-surface-container-lowest">
-                <img src="assets/images/graphic-mountains.jpg" alt="Marvels of the Mountains poster design" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
-              </div>
-              <div class="p-gutter-sm md:p-gutter-md flex flex-col gap-gutter-xs">
-                <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">GRAPHIC DESIGN</span>
-                <h3 class="font-title text-body-md md:text-title-md text-light-on-surface dark:text-dark-on-surface">Marvels of the Mountains</h3>
-              </div>
-            </article>
-
-            <article tabindex="0" role="button" data-gallery-index="5" data-gallery-category="GRAPHIC DESIGN" data-gallery-title="Into the Deep Green — Graphic Design" data-gallery-subtitle="The world&#39;s living lungs" data-gallery-img="assets/images/graphic-deep-green.jpg" class="gallery-item cursor-pointer group text-left rounded-xl md:rounded-lg overflow-hidden bg-light-surface-container-lowest/85 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/25 shadow-lg transition-transform duration-state-change hover:-translate-y-1 flex flex-col">
-              <div class="aspect-[3/4] w-full overflow-hidden bg-dark-surface-container-lowest">
-                <img src="assets/images/graphic-deep-green.jpg" alt="Into the Deep Green poster design" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
-              </div>
-              <div class="p-gutter-sm md:p-gutter-md flex flex-col gap-gutter-xs">
-                <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">GRAPHIC DESIGN</span>
-                <h3 class="font-title text-body-md md:text-title-md text-light-on-surface dark:text-dark-on-surface">Into the Deep Green</h3>
-              </div>
-            </article>
-
-            <article tabindex="0" role="button" data-gallery-index="6" data-gallery-category="GRAPHIC DESIGN" data-gallery-title="Under the Northern Lights — Graphic Design" data-gallery-subtitle="Nature&#39;s greatest light show" data-gallery-img="assets/images/graphic-northern-lights.jpg" class="gallery-item cursor-pointer group text-left rounded-xl md:rounded-lg overflow-hidden bg-light-surface-container-lowest/85 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/25 shadow-lg transition-transform duration-state-change hover:-translate-y-1 flex flex-col">
-              <div class="aspect-[3/4] w-full overflow-hidden bg-dark-surface-container-lowest">
-                <img src="assets/images/graphic-northern-lights.jpg" alt="Under the Northern Lights poster design" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
-              </div>
-              <div class="p-gutter-sm md:p-gutter-md flex flex-col gap-gutter-xs">
-                <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">GRAPHIC DESIGN</span>
-                <h3 class="font-title text-body-md md:text-title-md text-light-on-surface dark:text-dark-on-surface">Under the Northern Lights</h3>
-              </div>
-            </article>
-          </div>
+          <div id="creativity-expanded-grid" class="grid grid-cols-2 md:grid-cols-4 gap-gutter-md items-stretch"></div>
         </div>
       </section>
 
