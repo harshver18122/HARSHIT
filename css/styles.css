@@ -542,9 +542,12 @@ html.universe-stage-active #universe-stage > section.stage-exit-fade {
 
 /* Keep click/hover on cards & lightbox wrapper so browser extension image-hover overlays stay off artwork */
 .creativity-category-card img,
+.creativity-category-card video,
 .creativity-item-card img,
+.creativity-item-card video,
 #lightbox-img,
-#lightbox-all-grid img {
+#lightbox-all-grid img,
+#lightbox-all-grid video {
   pointer-events: none;
   user-select: none;
   -webkit-user-drag: none;

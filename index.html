@@ -630,14 +630,17 @@ globalThis.tailwind.config = {
           </button>
 
           <button type="button" data-creativity-trigger="videos" aria-expanded="false" class="creativity-category-card cursor-pointer group text-left rounded-xl md:rounded-lg overflow-hidden bg-light-surface-container-lowest/85 dark:bg-dark-surface-container/75 backdrop-blur-md border border-light-outline-variant/60 dark:border-electric-blue/25 shadow-lg transition-all duration-state-change hover:-translate-y-1 flex flex-col">
-            <div class="aspect-[4/3] w-full overflow-hidden">
-              <img src="assets/images/gallery-reels.svg" alt="Videos section preview" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105">
+            <div class="relative aspect-[4/3] w-full overflow-hidden bg-dark-surface-container-lowest">
+              <video src="assets/videos/reel-01.mp4#t=0.5" poster="assets/images/gallery-reels.svg" autoplay muted loop playsinline preload="metadata" class="w-full h-full object-cover transition-transform duration-surface-enter group-hover:scale-105"></video>
+              <span class="pointer-events-none absolute top-2.5 right-2.5 w-8 h-8 rounded-full bg-dark-surface-container/80 text-cyan-accent border border-white/20 backdrop-blur-md flex items-center justify-center">
+                <span class="material-symbols-outlined text-title-md" aria-hidden="true">play_arrow</span>
+              </span>
             </div>
             <div class="p-gutter-md flex items-center justify-between gap-gutter-sm w-full">
               <div class="flex flex-col gap-gutter-xs">
                 <span class="font-mono text-mono-sm text-light-secondary dark:text-cyan-accent">VIDEOS</span>
                 <h3 class="font-title text-title-md text-light-on-surface dark:text-dark-on-surface">Videos</h3>
-                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tap to open videos below</span>
+                <span class="font-body text-body-sm text-light-on-surface-variant dark:text-dark-on-surface-variant">Tap to watch 6 videos below</span>
               </div>
               <span class="creativity-chevron material-symbols-outlined text-title-lg text-light-secondary dark:text-cyan-accent transition-transform duration-200" aria-hidden="true">expand_more</span>
             </div>
@@ -1016,9 +1019,10 @@ globalThis.tailwind.config = {
           </div>
         </div>
 
-        <!-- Image View (Gallery Swipe/Tap & Certificate Images) -->
+        <!-- Image / Video View (My Creativity Swipe/Tap & Certificate Images) -->
         <div id="lightbox-image-wrap" class="hidden relative w-full h-[52vh] sm:h-[60vh] min-h-[260px] overflow-hidden rounded-lg bg-dark-surface-container-lowest flex items-center justify-center">
           <img id="lightbox-img" src="" alt="" class="w-full h-full object-contain select-none">
+          <video id="lightbox-video" controls playsinline preload="metadata" class="hidden w-full h-full object-contain bg-black"></video>
 
           <button id="lightbox-prev-btn" type="button" aria-label="Previous photo" class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-10 h-10 rounded-full bg-dark-surface-container/80 text-white border border-white/20 backdrop-blur-md flex items-center justify-center hover:border-cyan-accent transition-colors">
             <span class="material-symbols-outlined" aria-hidden="true">chevron_left</span>

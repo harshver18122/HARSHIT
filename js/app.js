@@ -196,6 +196,7 @@
     const gridToggleBtn = document.getElementById('lightbox-grid-toggle');
     const imageWrap = document.getElementById('lightbox-image-wrap');
     const imgEl = document.getElementById('lightbox-img');
+    const videoEl = document.getElementById('lightbox-video');
     const prevBtn = document.getElementById('lightbox-prev-btn');
     const nextBtn = document.getElementById('lightbox-next-btn');
     const counterEl = document.getElementById('lightbox-counter');
@@ -240,6 +241,22 @@
       };
     });
 
+    const VIDEO_ITEMS = Array.from({ length: 6 }, (_, idx) => {
+      const num = idx + 1;
+      const padded = String(num).padStart(2, '0');
+      return {
+        group: 'videos',
+        kind: 'video',
+        category: 'VIDEOS · REEL',
+        title: `Video Edit & Reel #${padded} — @harshitt._v`,
+        shortTitle: `Reel #${padded}`,
+        subtitle: 'Edited & Shot by Harshit Verma · @harshitt._v',
+        src: `assets/videos/reel-${padded}.mp4`,
+        poster: 'assets/images/gallery-reels.svg',
+        aspect: 'portrait',
+      };
+    });
+
     const CREATIVITY_ITEMS = [
       ...INSTA_PHOTOGRAPHY_ITEMS,
       {
@@ -251,15 +268,7 @@
         src: 'assets/images/photo-river-view.jpg',
         aspect: 'landscape',
       },
-      {
-        group: 'videos',
-        category: 'VIDEOS',
-        title: 'Short-Form Reels & Pacing — Videos',
-        shortTitle: 'Short-Form Reels & Pacing',
-        subtitle: 'Instagram Reels & Video Pacing',
-        src: 'assets/images/gallery-reels.svg',
-        aspect: 'landscape',
-      },
+      ...VIDEO_ITEMS,
       {
         group: 'graphic-design',
         category: 'GRAPHIC DESIGN',
@@ -327,17 +336,35 @@
       const mediaBox = document.createElement('div');
       mediaBox.className =
         item.aspect === 'portrait'
-          ? 'aspect-[3/4] w-full overflow-hidden bg-dark-surface-container-lowest'
-          : 'aspect-[4/3] w-full overflow-hidden bg-dark-surface-container-lowest';
+          ? 'relative aspect-[3/4] w-full overflow-hidden bg-dark-surface-container-lowest'
+          : 'relative aspect-[4/3] w-full overflow-hidden bg-dark-surface-container-lowest';
 
-      const img = document.createElement('img');
-      img.src = item.src;
-      img.alt = item.title;
-      img.loading = 'lazy';
-      img.decoding = 'async';
-      img.className =
-        'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300';
-      mediaBox.appendChild(img);
+      if (item.kind === 'video') {
+        const video = document.createElement('video');
+        video.src = `${item.src}#t=0.5`;
+        if (item.poster) video.poster = item.poster;
+        video.muted = true;
+        video.playsInline = true;
+        video.preload = 'metadata';
+        video.className =
+          'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300';
+        mediaBox.appendChild(video);
+
+        const playOverlay = document.createElement('span');
+        playOverlay.className = 'pointer-events-none absolute inset-0 flex items-center justify-center';
+        playOverlay.innerHTML =
+          '<span class="w-11 h-11 rounded-full bg-dark-surface-container/80 text-white border border-white/25 backdrop-blur-md flex items-center justify-center shadow-lg group-hover:scale-110 transition-transform"><span class="material-symbols-outlined text-headline-md" aria-hidden="true">play_arrow</span></span>';
+        mediaBox.appendChild(playOverlay);
+      } else {
+        const img = document.createElement('img');
+        img.src = item.src;
+        img.alt = item.title;
+        img.loading = 'lazy';
+        img.decoding = 'async';
+        img.className =
+          'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300';
+        mediaBox.appendChild(img);
+      }
 
       const metaBox = document.createElement('div');
       metaBox.className = isCompactModal ? 'p-2.5 flex flex-col gap-0.5' : 'p-gutter-sm md:p-gutter-md flex flex-col gap-0.5';
@@ -428,11 +455,31 @@
       });
     }
 
+    function stopLightboxVideo() {
+      if (!videoEl) return;
+      try {
+        videoEl.pause();
+      } catch (_) {}
+      videoEl.removeAttribute('src');
+      videoEl.load();
+      videoEl.classList.add('hidden');
+    }
+
+    function setCounterPosition(isVideo) {
+      if (!counterEl) return;
+      counterEl.classList.toggle('top-3', Boolean(isVideo));
+      counterEl.classList.toggle('bottom-3', !isVideo);
+    }
+
     function close() {
       lightbox.classList.add('hidden');
       galleryMode = false;
       galleryGridVisible = false;
-      if (imgEl) imgEl.src = '';
+      stopLightboxVideo();
+      if (imgEl) {
+        imgEl.src = '';
+        imgEl.classList.remove('hidden');
+      }
       if (pdfEl) pdfEl.src = '';
       if (openTabEl) openTabEl.classList.add('hidden');
       if (gridToggleBtn) gridToggleBtn.classList.add('hidden');
@@ -449,6 +496,7 @@
       galleryGridVisible = false;
       currentGalleryIndex = (index + activeLightboxItems.length) % activeLightboxItems.length;
       const item = activeLightboxItems[currentGalleryIndex];
+      const isVideo = item.kind === 'video';
 
       if (titleEl) titleEl.textContent = item.title;
       if (subtitleEl) {
@@ -462,15 +510,30 @@
       if (allGridEl) allGridEl.classList.add('hidden');
       if (pdfEl) pdfEl.src = '';
       if (imageWrap) imageWrap.classList.remove('hidden');
-      if (imgEl) {
-        imgEl.src = item.src;
-        imgEl.alt = item.title;
+
+      if (isVideo && videoEl) {
+        if (imgEl) {
+          imgEl.src = '';
+          imgEl.classList.add('hidden');
+        }
+        videoEl.src = item.src;
+        videoEl.classList.remove('hidden');
+        videoEl.play().catch(() => {});
+      } else {
+        stopLightboxVideo();
+        if (imgEl) {
+          imgEl.classList.remove('hidden');
+          imgEl.src = item.src;
+          imgEl.alt = item.title;
+        }
       }
+
       if (openTabEl) openTabEl.classList.add('hidden');
       if (gridToggleBtn) {
         gridToggleBtn.classList.remove('hidden');
         updateGridToggleLabel();
       }
+      setCounterPosition(isVideo);
       setGalleryControlsVisible(activeLightboxItems.length > 1);
       if (counterEl) {
         counterEl.textContent = `${currentGalleryIndex + 1} / ${activeLightboxItems.length}`;
@@ -481,6 +544,7 @@
     function openAllPhotosGrid(groupKey) {
       const list = getCategoryItems(groupKey);
       if (!list.length) return;
+      stopLightboxVideo();
       activeLightboxItems = list;
       galleryMode = true;
       galleryGridVisible = true;
@@ -489,8 +553,8 @@
       const meta = groupKey && groupKey !== 'all' ? CREATIVITY_META[groupKey] : null;
       if (titleEl) {
         titleEl.textContent = meta
-          ? `${meta.label} — All Photos`
-          : 'My Creativity — All Showcase Photos';
+          ? `${meta.label} — All Items`
+          : 'My Creativity — All Showcase Items';
       }
       if (subtitleEl) {
         subtitleEl.textContent = `${list.length} ${list.length === 1 ? 'item' : 'items'} · Tap any item to swipe or view full screen`;
@@ -516,6 +580,7 @@
     function openImage(title, subtitle, src, showOpenTab) {
       galleryMode = false;
       galleryGridVisible = false;
+      stopLightboxVideo();
       if (titleEl) titleEl.textContent = title || 'Preview';
       if (subtitleEl) subtitleEl.textContent = subtitle || 'My Creativity';
       if (certWrap) certWrap.classList.add('hidden');
@@ -526,6 +591,7 @@
       if (pdfEl) pdfEl.src = '';
       if (imageWrap) imageWrap.classList.remove('hidden');
       if (imgEl) {
+        imgEl.classList.remove('hidden');
         imgEl.src = src;
         imgEl.alt = title || 'Portfolio preview';
       }
@@ -539,6 +605,7 @@
     function openPdf(title, subtitle, src) {
       galleryMode = false;
       galleryGridVisible = false;
+      stopLightboxVideo();
       if (titleEl) titleEl.textContent = title || 'Certificate';
       if (subtitleEl) subtitleEl.textContent = subtitle || '';
       if (certWrap) certWrap.classList.add('hidden');
@@ -559,6 +626,7 @@
     function openCredential(title, org, id, skills) {
       galleryMode = false;
       galleryGridVisible = false;
+      stopLightboxVideo();
       if (titleEl) titleEl.textContent = title || 'Credential';
       if (subtitleEl) subtitleEl.textContent = org || '';
       if (imageWrap) imageWrap.classList.add('hidden');
@@ -619,6 +687,7 @@
         if (galleryGridVisible) {
           openGalleryItem(currentGalleryIndex);
         } else {
+          stopLightboxVideo();
           renderAllGrid(activeLightboxItems);
           galleryGridVisible = true;
           if (imageWrap) imageWrap.classList.add('hidden');
