@@ -228,6 +228,15 @@
     const CREATIVITY_ITEMS = [
       {
         group: 'photography',
+        category: 'PHOTOGRAPHY · @harshittttt_v',
+        title: 'River View · Sky & Water — Photography',
+        shortTitle: 'River View · Sky & Water',
+        subtitle: 'आसमान की ख़ामोशी और पानी की लहरों में · @harshittttt_v',
+        src: 'assets/images/photo-river-view.jpg',
+        aspect: 'landscape',
+      },
+      {
+        group: 'photography',
         category: 'PHOTOGRAPHY',
         title: 'Urban Geometry & Light — Photography',
         shortTitle: 'Urban Geometry & Light',
