@@ -540,6 +540,15 @@ html.universe-stage-active #universe-stage > section.stage-exit-fade {
   z-index: 1;
 }
 
+/* Keep click/hover on cards & lightbox wrapper so browser extension image-hover overlays stay off artwork */
+.gallery-item img,
+#lightbox-img,
+#lightbox-all-grid img {
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
 /* Clean Print-to-PDF Resume View */
 @media print {
   html.universe-stage-active,
