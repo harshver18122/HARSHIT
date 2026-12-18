@@ -225,7 +225,23 @@
       'graphic-design': { kicker: 'GRAPHIC DESIGN', label: 'Graphic Design' },
     };
 
+    const LANDSCAPE_INSTA_SHOTS = new Set([14, 17, 23]);
+    const INSTA_PHOTOGRAPHY_ITEMS = Array.from({ length: 27 }, (_, idx) => {
+      const num = idx + 1;
+      const padded = String(num).padStart(2, '0');
+      return {
+        group: 'photography',
+        category: 'PHOTOGRAPHY · @harshittttt_v',
+        title: `Photography Capture #${padded} — @harshittttt_v`,
+        shortTitle: `Capture #${padded}`,
+        subtitle: 'Captured by Harshit Verma · @harshittttt_v',
+        src: `assets/images/photography/insta-${padded}.jpg`,
+        aspect: LANDSCAPE_INSTA_SHOTS.has(num) ? 'landscape' : 'portrait',
+      };
+    });
+
     const CREATIVITY_ITEMS = [
+      ...INSTA_PHOTOGRAPHY_ITEMS,
       {
         group: 'photography',
         category: 'PHOTOGRAPHY · @harshittttt_v',
@@ -233,15 +249,6 @@
         shortTitle: 'River View · Sky & Water',
         subtitle: 'आसमान की ख़ामोशी और पानी की लहरों में · @harshittttt_v',
         src: 'assets/images/photo-river-view.jpg',
-        aspect: 'landscape',
-      },
-      {
-        group: 'photography',
-        category: 'PHOTOGRAPHY',
-        title: 'Urban Geometry & Light — Photography',
-        shortTitle: 'Urban Geometry & Light',
-        subtitle: 'Visual Composition & Photography',
-        src: 'assets/images/gallery-photography.svg',
         aspect: 'landscape',
       },
       {
@@ -326,6 +333,8 @@
       const img = document.createElement('img');
       img.src = item.src;
       img.alt = item.title;
+      img.loading = 'lazy';
+      img.decoding = 'async';
       img.className =
         'w-full h-full object-cover group-hover:scale-105 transition-transform duration-300';
       mediaBox.appendChild(img);
